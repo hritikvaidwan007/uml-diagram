@@ -1,0 +1,23 @@
+docs/DEV_DEPLOYMENT_2026-11-17.md
+  s_a70800db45d5f1::t_cb11c6f44b9242 3,5
+docs/DEV_DEPLOYMENT_2026-11-25.md
+  s_a70800db45d5f1::t_0eeda9327f2376 1-42
+docs/CHANGELOG.md
+  s_a70800db45d5f1::t_9132ec978e432c 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eec52af110ad8fcf73c82871358926c3a78b02b0",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
