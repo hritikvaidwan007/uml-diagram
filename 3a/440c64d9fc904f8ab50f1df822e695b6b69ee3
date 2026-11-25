@@ -1,0 +1,46 @@
+src/main/java/in/dtdl/dpb/mcp/tools/discovery/DiscoveryTools.java
+  s_a70800db45d5f1::t_beb63d1c02585f 236-237
+  s_a70800db45d5f1::t_82fc86a0e4b5eb 69-72
+  s_a70800db45d5f1::t_198bfd4060995a 127
+  s_a70800db45d5f1::t_91a67d643a7062 3
+  s_a70800db45d5f1::t_1ebffab57ea436 25-34
+  s_a70800db45d5f1::t_9f142482f828cc 95
+  s_a70800db45d5f1::t_ab537685e0ce1c 106-107
+  s_a70800db45d5f1::t_5655ee808018e1 138-140
+  s_a70800db45d5f1::t_03fdbb59583512 207-209
+src/test/java/in/dtdl/dpb/mcp/CorrelationProtocolTest.java
+  s_a70800db45d5f1::t_831ba02d7b7047 47
+  s_a70800db45d5f1::t_2dc4eddf502195 23-24
+  s_a70800db45d5f1::t_a7c7d79d38b00e 30
+src/main/java/in/dtdl/dpb/mcp/tools/audit/AuditTools.java
+  s_a70800db45d5f1::t_2a36eb9b64877f 79-82
+  s_a70800db45d5f1::t_dce3a3b5b865a4 32
+src/test/java/in/dtdl/dpb/mcp/DiscoveryProtocolTest.java
+  s_a70800db45d5f1::t_921c872be274d3 47,80,109
+  s_a70800db45d5f1::t_686e376fe9b8e0 26,30,38,72,93
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_a70800db45d5f1::t_8820333848d66a 64
+  s_a70800db45d5f1::t_af6528dbf40c6c 59
+src/main/java/in/dtdl/dpb/mcp/tools/audit/AuditPrompts.java
+  s_a70800db45d5f1::t_f8ba0a8b01c666 40,42-43,46,48,51,54
+src/test/java/in/dtdl/dpb/mcp/AuditProtocolTest.java
+  s_a70800db45d5f1::t_07bd2eff9a35fb 26
+  s_a70800db45d5f1::t_774b76dfc49697 34,54,56,82,101,114,122,128
+  s_a70800db45d5f1::t_c484d423fc2489 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a440c64d9fc904f8ab50f1df822e695b6b69ee3",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
