@@ -1,0 +1,39 @@
+src/test/java/in/dtdl/dpb/mcp/ReleaseProtocolTest.java
+  s_a70800db45d5f1::t_292cc41e1964d7 46
+  s_a70800db45d5f1::t_54f5efcc2012ad 132-145
+  s_a70800db45d5f1::t_8d29d8f2e99f77 152,154,160
+  s_a70800db45d5f1::t_bf4f7cba1e8513 42,58,71,101,122
+  s_a70800db45d5f1::t_7eefa8e7886a31 131
+src/main/java/in/dtdl/dpb/mcp/tools/release/ReleaseTools.java
+  s_a70800db45d5f1::t_df8d3fcf9fc803 182-185
+  s_a70800db45d5f1::t_535ca73d3fb8b5 246-250
+  s_a70800db45d5f1::t_930fdf07578e1c 144-147
+  s_a70800db45d5f1::t_70af09e587b2ab 317,320,324,328,330
+  s_a70800db45d5f1::t_d996e81ed9d887 352-385
+  s_a70800db45d5f1::t_e20763f609d8ed 291-294
+  s_a70800db45d5f1::t_9cf9317e7c0b6e 33-40
+  s_a70800db45d5f1::t_8b223c24cddabe 390-391
+  s_a70800db45d5f1::t_085102f0bdd5a3 3
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_a70800db45d5f1::t_b7758b896512c0 97
+  s_a70800db45d5f1::t_461b025c4ebd38 100
+  s_a70800db45d5f1::t_30a28923ada36a 134
+src/test/java/in/dtdl/dpb/mcp/DiscoveryProtocolTest.java
+  s_a70800db45d5f1::t_28b4bbf07c1a91 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b58f0bb4719d814a7c829a741eec4eafe405fa7a",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
