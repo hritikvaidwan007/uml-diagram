@@ -1,0 +1,23 @@
+packaging/dpb-mcp/skills/dpb-observer/README.md
+  s_a70800db45d5f1::t_b1249e2344e48d 100-105
+  s_a70800db45d5f1::t_72b908413d088c 197
+  s_a70800db45d5f1::t_3bd8c22d5c0140 65-93,98-99,106-112,115-155
+  s_a70800db45d5f1::t_5a7a3f4271560a 216
+  s_a70800db45d5f1::t_76a9aa7b8beba0 94-97,113-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f581f19a49be88e0f053e43a7054cf733079c56",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

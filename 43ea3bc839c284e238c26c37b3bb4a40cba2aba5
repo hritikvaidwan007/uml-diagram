@@ -1,0 +1,80 @@
+src/test/java/in/dtdl/dpb/mcp/AuthoringProtocolTest.java
+  s_ce7b9c446243ce::t_e76976fe1ca3bb 60,62
+  s_ce7b9c446243ce::t_ca2d8ebcc215e6 67
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_ce7b9c446243ce::t_163b1fe997aca1 86
+  s_ce7b9c446243ce::t_eb230afe8b349e 76-77
+  s_ce7b9c446243ce::t_a2679cbe3e0321 81-82
+docs/CHANGELOG.md
+  s_ce7b9c446243ce::t_15badc00df4a60 5-6
+src/test/java/in/dtdl/dpb/mcp/SourceJourneyProtocolTest.java
+  s_ce7b9c446243ce::t_dbb513a5c27704 73,76
+src/main/java/in/dtdl/dpb/mcp/tools/ideate/IdeateTools.java
+  s_ce7b9c446243ce::t_37a5ad053f9ad0 3-4
+  s_ce7b9c446243ce::t_dfcfcba015f4ce 31-32
+  s_ce7b9c446243ce::t_ab3d3358718b15 74-75
+  s_ce7b9c446243ce::t_ef30abd452a9d2 98-100
+  s_ce7b9c446243ce::t_1ef3c6e4bd9ba3 49,54,56,59
+src/main/java/in/dtdl/dpb/mcp/tools/inputs/InputTools.java
+  s_ce7b9c446243ce::t_f73d6d4aa6cfac 149,151-152
+  s_ce7b9c446243ce::t_006ab35e9763e5 5-6
+  s_ce7b9c446243ce::t_8fea4bdb8cd75d 218,220-221
+  s_ce7b9c446243ce::t_e311b963b46932 219
+  s_ce7b9c446243ce::t_153e4eb4130234 150
+  s_ce7b9c446243ce::t_d010fe3b674643 89-90
+  s_ce7b9c446243ce::t_cdaa5f5468ff81 191-194
+  s_ce7b9c446243ce::t_59cf8849b6dcd8 168-169
+  s_ce7b9c446243ce::t_9c687df79834b1 58,65,67-68,73
+  s_ce7b9c446243ce::t_432c3883647160 38
+src/main/java/in/dtdl/dpb/mcp/tools/model/ModelTools.java
+  s_ce7b9c446243ce::t_195061278a63a3 83-84
+  s_ce7b9c446243ce::t_c1542abfe6fe74 148-150,154-156
+  s_ce7b9c446243ce::t_fd97ab46389df6 4-5
+  s_ce7b9c446243ce::t_e63b80a3e08da3 131,133-134
+  s_ce7b9c446243ce::t_a9c831fdcc26b8 54,60,62-63,67
+  s_ce7b9c446243ce::t_535551e33d4e37 34
+  s_ce7b9c446243ce::t_b05e8dc813910d 132
+src/main/java/in/dtdl/dpb/mcp/tools/quality/QualityTools.java
+  s_ce7b9c446243ce::t_38c132aebbd223 79-80
+  s_ce7b9c446243ce::t_c9cedba1a62e8f 116-118,120
+  s_ce7b9c446243ce::t_cce879d20e578c 119
+  s_ce7b9c446243ce::t_d7bbf826a5ad55 33
+  s_ce7b9c446243ce::t_b554303ab50ef9 4-5
+  s_ce7b9c446243ce::t_e2340423d841e6 51,57,59-60,64
+src/test/java/in/dtdl/dpb/mcp/JourneyProgressProtocolTest.java
+  s_ce7b9c446243ce::t_4d2cd4f708b266 137
+  s_ce7b9c446243ce::t_6eb14c47f37134 173
+  s_ce7b9c446243ce::t_22f60b4e5d46f4 200
+  s_ce7b9c446243ce::t_faeae682ea9603 3-5,15-16,19-20,26-32,37-38,80-85,87-118,120-136,139-148,151-165,167-171,174-199,201-211
+  s_ce7b9c446243ce::t_c554da0e20d090 166,172
+  s_ce7b9c446243ce::t_7e9cb9f9c1f7af 119
+  s_ce7b9c446243ce::t_d86457f1905a8b 149-150
+  s_ce7b9c446243ce::t_7f83ad10b69582 138
+  s_ce7b9c446243ce::t_43c5c8e61b8a2f 86
+src/test/java/in/dtdl/dpb/mcp/JourneyProtocolTest.java
+  s_ce7b9c446243ce::t_5bcb5a86702856 51
+src/main/java/in/dtdl/dpb/mcp/tools/contract/ContractTools.java
+  s_ce7b9c446243ce::t_7fe7ea25739ccb 137-141,143-144
+  s_ce7b9c446243ce::t_53d3a19a5edf70 61,67,69-70,74
+  s_ce7b9c446243ce::t_88da37f9c3b8bf 107-108
+  s_ce7b9c446243ce::t_ba3cf24451fd8b 142
+  s_ce7b9c446243ce::t_785ba979791cba 9
+  s_ce7b9c446243ce::t_709bded3cd1284 34
+  s_ce7b9c446243ce::t_3e1792eab3c750 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "43ea3bc839c284e238c26c37b3bb4a40cba2aba5",
+  "prompts": {},
+  "sessions": {
+    "s_ce7b9c446243ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0d3db08-13b1-46b7-8de9-b730e04329e9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

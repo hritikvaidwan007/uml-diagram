@@ -1,0 +1,21 @@
+docs/CHANGELOG.md
+  s_db4548fa956618::t_87da6aa19b2a27 5
+docs/superpowers/specs/2026-12-03-puml-explainer-skill-design.md
+  s_db4548fa956618::t_89cf02fe3023ec 97-114,119-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b1fb80446b380211bae716df3dd214e53c29b18",
+  "prompts": {},
+  "sessions": {
+    "s_db4548fa956618": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "677e3f4d-9a66-444f-bd6f-9013f029bb59",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

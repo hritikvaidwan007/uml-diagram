@@ -1,0 +1,35 @@
+src/test/java/in/dtdl/dpb/mcp/RunJourneyProtocolTest.java
+  s_a70800db45d5f1::t_1b799d366301a4 1-104
+src/main/java/in/dtdl/dpb/mcp/tools/journey/WmJourney.java
+  s_a70800db45d5f1::t_e4c408b74aa5c0 69-83
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyTools.java
+  s_a70800db45d5f1::t_502da0de262da6 49,55,57,61
+  s_a70800db45d5f1::t_a45718f0013bfc 109-124
+  s_a70800db45d5f1::t_8da9fcfa94507d 28,31
+  s_a70800db45d5f1::t_2e6696c16af093 108
+src/test/java/in/dtdl/dpb/mcp/DiscoveryProtocolTest.java
+  s_a70800db45d5f1::t_e19b3d8b08e572 59
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyRunner.java
+  s_a70800db45d5f1::t_73787b2bf357af 7,15,18-19,22,29-30,33-34,59,62-63,66,71-72,74-75,77-79,81-83,85-88,90,92-94,96-106,108,110-111,115,118-119,124-125,129,132,139-141,165-168
+  s_a70800db45d5f1::t_e39bc70ea50a8e 1-6,8-10,12-14,16-17,20-21,25-26,28,31-32,35-36,39-43,46,48-50,52,54,56-58,60-61,64-65,67-70,73,84,95,112-114,120-123,126-128,130-131,133-138,142-149,157-158,160-164,169-170,192
+  s_a70800db45d5f1::t_1e46fdb83b6dd3 11,23-24,27,37-38,44-45,47,51,53,55,76,80,89,91,107,109,116-117,150-151,153-155
+  s_a70800db45d5f1::t_fa9addae8d3227 171-191
+  s_a70800db45d5f1::t_6ab396e086abb7 152,156
+  s_a70800db45d5f1::t_1cc39876aa9558 159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "17569b2e26c14161c1dc87bca0985fc3727fbdef",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

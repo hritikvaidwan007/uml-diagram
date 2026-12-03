@@ -1,0 +1,22 @@
+docs/superpowers/plans/2026-11-24-dpb-tool-surface.md
+  s_a70800db45d5f1::t_d2b8b2ff61841b 264
+  s_a70800db45d5f1::t_806a2f02f30bf6 1-263,265-504,506-531,533-540
+  s_a70800db45d5f1::t_9703172f3b2c15 532
+  s_a70800db45d5f1::t_f0cceef8434689 505
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b29fdc9f35e59cd10a5421cabfb0008cc82c5f7",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

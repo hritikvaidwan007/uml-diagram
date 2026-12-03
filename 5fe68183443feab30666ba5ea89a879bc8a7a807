@@ -1,0 +1,44 @@
+docs/CHANGELOG.md
+  s_4b1cebbc3bdc21::t_a646daf789e46d 5
+docs/superpowers/plans/2026-12-01-publish-preflight.md
+  s_9729f4b895e705::t_2690697eb05fb2 1-2,4,18-19,30-32
+  s_9729f4b895e705::t_9c36070b520afa 3,5-17,20-29,33-63
+packaging/dpb-mcp/skills/dpb-mcp/SKILL.md
+  s_4b1cebbc3bdc21::t_73d4a78fb1136c 97-99
+packaging/dpb-mcp/plugin.json
+  s_4b1cebbc3bdc21::t_5416b4efb45416 4
+packaging/dpb-mcp/skills/dpb-mcp/references/troubleshooting.md
+  s_4b1cebbc3bdc21::t_bfe4815a745da8 113-120
+packaging/dpb-mcp/skills/dpb-mcp/references/publish-preflight.md
+  s_4b1cebbc3bdc21::t_8542889860b7b5 19
+  s_4b1cebbc3bdc21::t_9f352999ca4c52 1-8,12-13,15-18,20-29,33-35
+  s_4b1cebbc3bdc21::t_97e2f70393a6db 14
+  s_4b1cebbc3bdc21::t_cfaf2063607284 30-32
+  s_4b1cebbc3bdc21::t_67c14df472002c 9-11
+packaging/dpb-mcp/.codex-plugin/plugin.json
+  s_4b1cebbc3bdc21::t_c9d1dbb14fec56 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5fe68183443feab30666ba5ea89a879bc8a7a807",
+  "prompts": {},
+  "sessions": {
+    "s_4b1cebbc3bdc21": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4afd8b31-752c-4d19-a4ec-6d9ee60dff84",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    },
+    "s_9729f4b895e705": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "915d5838-096e-4a17-8398-77242f935c7f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

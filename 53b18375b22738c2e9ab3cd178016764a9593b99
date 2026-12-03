@@ -1,0 +1,25 @@
+src/test/java/in/dtdl/dpb/mcp/LoadInputsProtocolTest.java
+  s_a70800db45d5f1::t_d5d28c53896625 1-66
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_a70800db45d5f1::t_d89caf01c47ca6 60
+src/main/java/in/dtdl/dpb/mcp/tools/discovery/DiscoveryTools.java
+  s_a70800db45d5f1::t_f3f08763e04512 5
+  s_a70800db45d5f1::t_4425ed2a08ef15 153,156-159,161-164,166-170,173-187,189-190
+  s_a70800db45d5f1::t_82c907c5747d41 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "53b18375b22738c2e9ab3cd178016764a9593b99",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
