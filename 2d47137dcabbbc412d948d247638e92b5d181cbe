@@ -1,0 +1,19 @@
+packaging/dpb-mcp/skills/dpb-mcp/SKILL.md
+  s_2450af8da2d03b::t_4c31a8ea4295b8 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2d47137dcabbbc412d948d247638e92b5d181cbe",
+  "prompts": {},
+  "sessions": {
+    "s_2450af8da2d03b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4c2c9ff-dc38-46e8-8f13-fc1994479515",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

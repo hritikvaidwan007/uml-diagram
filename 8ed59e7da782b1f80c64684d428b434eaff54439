@@ -1,0 +1,29 @@
+src/main/java/in/dtdl/dpb/mcp/protocol/Correlation.java
+  s_a70800db45d5f1::t_a0d0fd65c97e40 1-33
+src/test/java/in/dtdl/dpb/mcp/CorrelationProtocolTest.java
+  s_a70800db45d5f1::t_806908529e1571 11-12,18-19,23
+  s_a70800db45d5f1::t_af6079c49a85a9 1-10,13-17,20-22,24-52
+src/main/java/in/dtdl/dpb/mcp/protocol/McpToolConfiguration.java
+  s_a70800db45d5f1::t_c85b47b06c4925 7,10
+  s_a70800db45d5f1::t_66fe113bea3dbe 35-38,48,50-51,55-60
+  s_a70800db45d5f1::t_3ac097218e870c 103
+  s_a70800db45d5f1::t_b34d1c773cb080 109-121,132-135,151-153,157-178
+  s_a70800db45d5f1::t_6dd2d1c046afce 154-156
+  s_a70800db45d5f1::t_e2fbb9202cbf08 179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ed59e7da782b1f80c64684d428b434eaff54439",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

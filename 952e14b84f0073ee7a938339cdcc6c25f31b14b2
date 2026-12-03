@@ -1,0 +1,48 @@
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyProgress.java
+  s_ce7b9c446243ce::t_aeffd8c6cafcd1 4-5,18-20,24-27,37,40,43-44
+src/test/java/in/dtdl/dpb/mcp/RunJourneyProtocolTest.java
+  s_ce7b9c446243ce::t_4fb4fe16167041 50-65
+  s_ce7b9c446243ce::t_51acde0fa03335 115-117
+  s_ce7b9c446243ce::t_3fa130aabe0d66 97
+  s_ce7b9c446243ce::t_d91d5ec97e2b61 83-85
+docs/CHANGELOG.md
+  s_ce7b9c446243ce::t_f8c18fe8b99260 5,7
+  s_ce7b9c446243ce::t_bfda8630809407 6
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyProgressRenderer.java
+  s_ce7b9c446243ce::t_62518a99f9664e 72
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_ce7b9c446243ce::t_ae2ef4619bfae2 88
+  s_ce7b9c446243ce::t_8b15bcfe5198a8 119-120
+  s_ce7b9c446243ce::t_7644ce4e939a3d 72
+  s_ce7b9c446243ce::t_1fbb597a4a8af5 78
+src/test/java/in/dtdl/dpb/mcp/JourneyProgressRendererTest.java
+  s_ce7b9c446243ce::t_1407ac93baf6b3 40
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyTools.java
+  s_ce7b9c446243ce::t_4b0300f5adc82c 12
+  s_ce7b9c446243ce::t_b806e2ec79283f 50-51,58-59,61-62,67-68
+  s_ce7b9c446243ce::t_888631f67ede5a 208,217-219
+  s_ce7b9c446243ce::t_63495dcd6bf6a1 120,128-138
+  s_ce7b9c446243ce::t_331575ef040dbf 146,153-154
+  s_ce7b9c446243ce::t_7da7c97e64117b 29,32
+src/test/java/in/dtdl/dpb/mcp/JourneyProtocolTest.java
+  s_ce7b9c446243ce::t_675920c1560b07 65-67
+  s_ce7b9c446243ce::t_d2e9abceea5ad1 98-100,103
+src/test/java/in/dtdl/dpb/mcp/SourceJourneyProtocolTest.java
+  s_ce7b9c446243ce::t_5c9954d08822db 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "952e14b84f0073ee7a938339cdcc6c25f31b14b2",
+  "prompts": {},
+  "sessions": {
+    "s_ce7b9c446243ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0d3db08-13b1-46b7-8de9-b730e04329e9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

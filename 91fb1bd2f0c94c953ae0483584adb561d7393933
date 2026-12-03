@@ -1,0 +1,30 @@
+src/test/java/in/dtdl/dpb/mcp/JourneyProgressProtocolTest.java
+  s_ce7b9c446243ce::t_04b7a01d3718e7 1-7,9-35,37-48,50-67
+  s_ce7b9c446243ce::t_260fa30e6b9169 36
+  s_ce7b9c446243ce::t_4118db6c05dc7a 49
+  s_ce7b9c446243ce::t_47c7dd6af7b8ef 8
+src/main/java/in/dtdl/dpb/mcp/protocol/McpToolConfiguration.java
+  s_ce7b9c446243ce::t_c54cea781d5a89 52-53,66-67,126-134,211-237
+src/test/java/in/dtdl/dpb/mcp/ProtocolFixture.java
+  s_ce7b9c446243ce::t_3b7a0f468287f6 103-109
+src/main/java/in/dtdl/dpb/mcp/wm/WmFailure.java
+  s_ce7b9c446243ce::t_c54cea781d5a89 5,18-20,37,46,50-54,60,72-86,125-127
+docs/CHANGELOG.md
+  s_ce7b9c446243ce::t_f82ebf40fb3ca3 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91fb1bd2f0c94c953ae0483584adb561d7393933",
+  "prompts": {},
+  "sessions": {
+    "s_ce7b9c446243ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0d3db08-13b1-46b7-8de9-b730e04329e9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

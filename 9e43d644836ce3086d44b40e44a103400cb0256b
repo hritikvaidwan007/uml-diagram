@@ -1,0 +1,29 @@
+docs/superpowers/specs/2026-11-24-dpb-tool-surface-design.md
+  s_a70800db45d5f1::t_84c3a16b281022 42
+  s_a70800db45d5f1::t_250a7edbf4dbbd 1-41,43-51,53-141
+  s_a70800db45d5f1::t_ae4145907ff743 52
+docs/milestones.md
+  s_a70800db45d5f1::t_cd2dcc419d936c 18
+docs/open-issues.md
+  s_a70800db45d5f1::t_f3aba067841456 30-71
+docs/CHANGELOG.md
+  s_a70800db45d5f1::t_ad4e538e8a5319 5-6
+AGENTS.md
+  s_a70800db45d5f1::t_5d89a678583b06 6-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9e43d644836ce3086d44b40e44a103400cb0256b",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
