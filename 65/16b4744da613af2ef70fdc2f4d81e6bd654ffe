@@ -1,0 +1,29 @@
+puml-explainer/scripts/build_html.sh
+  s_db4548fa956618::t_7586d4ec573d8b 59-61
+puml-explainer/examples/refund-flow.html
+  s_db4548fa956618::t_7586d4ec573d8b 60-62
+puml-explainer/examples/warehouse-dispatch.html
+  s_db4548fa956618::t_7586d4ec573d8b 60-62
+puml-explainer/assets/html-template.html
+  s_db4548fa956618::t_7586d4ec573d8b 70-72
+puml-explainer/examples/order-payment.html
+  s_db4548fa956618::t_7586d4ec573d8b 60-62
+puml-explainer/examples/config-priority.html
+  s_db4548fa956618::t_7586d4ec573d8b 60-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6516b4744da613af2ef70fdc2f4d81e6bd654ffe",
+  "prompts": {},
+  "sessions": {
+    "s_db4548fa956618": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "677e3f4d-9a66-444f-bd6f-9013f029bb59",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
