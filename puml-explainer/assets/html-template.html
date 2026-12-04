@@ -66,9 +66,10 @@
 <div id="wrap">__SVG__</div>
 <div class="overlay" id="ov"><div class="card" id="card"></div></div>
 
-<script id="payload" type="application/json">__PAYLOAD__</script>
 <script>
-const P = JSON.parse(document.getElementById('payload').textContent);
+/* Payload is inlined by build_html.sh as a const (one JS block total —
+   a separate JSON script block would show as raw text in non-browser viewers). */
+const P = __PAYLOAD__;
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('wrap').querySelector('svg');
 const wrap = document.getElementById('wrap');

@@ -56,6 +56,9 @@ if dim:
 payload_js = json.dumps(payload, ensure_ascii=False)
 
 tpl = open(template_path, encoding="utf-8").read()
+# drop the template's own documentation comment — its placeholder names would
+# otherwise be substituted in place, leaking the full payload into a comment
+tpl = re.sub(r"<!-- puml-explainer.*?-->\s*", "", tpl, count=1, flags=re.S)
 out = tpl.replace("__TITLE__", html.escape(title, quote=True))
 out = out.replace("__SVG__", svg)
 out = out.replace("__PAYLOAD__", payload_js)
