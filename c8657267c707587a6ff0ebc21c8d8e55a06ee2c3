@@ -1,0 +1,61 @@
+README.md
+  s_db4548fa956618::t_11c5fdbd90fd2f 1-5
+puml-explainer/SKILL.md
+  s_db4548fa956618::t_4a1259d0a66a46 1-122
+puml-explainer/assets/html-template.html
+  s_db4548fa956618::t_fe21e54cb76c7a 1-282
+puml-explainer/assets/style.puml
+  s_db4548fa956618::t_41392ee38cb5be 1-67
+puml-explainer/examples/journey-audit.cards.json
+  s_db4548fa956618::t_26e4ab0f347ade 1-158
+puml-explainer/examples/journey-audit.html
+  s_db4548fa956618::t_a0bbc4baade94b 1-282
+puml-explainer/examples/journey-audit.puml
+  s_db4548fa956618::t_1baff8344f034a 1-98
+puml-explainer/examples/journey-audit.svg
+  s_db4548fa956618::t_44e21e0d4f7019 1
+puml-explainer/examples/wm-auth-flow.cards.json
+  s_db4548fa956618::t_af2e0885a8e6cc 1-206
+puml-explainer/examples/wm-auth-flow.html
+  s_db4548fa956618::t_fc0333874632eb 1-282
+puml-explainer/examples/wm-auth-flow.puml
+  s_db4548fa956618::t_5c37603c27a097 1-105
+puml-explainer/examples/wm-auth-flow.svg
+  s_db4548fa956618::t_6c10ffb18c8677 1
+puml-explainer/examples/wm-auth-sequence.cards.json
+  s_db4548fa956618::t_c2fcf646875852 1-130
+puml-explainer/examples/wm-auth-sequence.html
+  s_db4548fa956618::t_95e68fe1acce44 1-282
+puml-explainer/examples/wm-auth-sequence.puml
+  s_db4548fa956618::t_57531dc265c9ef 1-102
+puml-explainer/examples/wm-auth-sequence.svg
+  s_db4548fa956618::t_0b1d1575a51939 1
+puml-explainer/references/cards-schema.md
+  s_db4548fa956618::t_d893aa01eb8303 1-75
+puml-explainer/references/flow-recipe.md
+  s_db4548fa956618::t_9d6d21d23c9eba 1-91
+puml-explainer/references/palette.md
+  s_db4548fa956618::t_a2b970cf25dfce 1-91
+puml-explainer/references/sequence-recipe.md
+  s_db4548fa956618::t_7efb88509d8b6b 1-102
+puml-explainer/scripts/build_html.sh
+  s_db4548fa956618::t_d4ce597652adec 1-67
+puml-explainer/scripts/render.sh
+  s_db4548fa956618::t_f5f94300180957 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c8657267c707587a6ff0ebc21c8d8e55a06ee2c3",
+  "prompts": {},
+  "sessions": {
+    "s_db4548fa956618": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "677e3f4d-9a66-444f-bd6f-9013f029bb59",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

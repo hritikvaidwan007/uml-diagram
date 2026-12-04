@@ -1,0 +1,19 @@
+docs/CHANGELOG.md
+  s_db4548fa956618::t_ff6344804b1e59 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8e649800ca618fd34385564659cf272b2495cf8e",
+  "prompts": {},
+  "sessions": {
+    "s_db4548fa956618": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "677e3f4d-9a66-444f-bd6f-9013f029bb59",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

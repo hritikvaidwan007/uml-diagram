@@ -1,0 +1,26 @@
+src/main/java/in/dtdl/dpb/mcp/wm/WmClient.java
+  s_a70800db45d5f1::t_f5955f149abe41 38
+  s_a70800db45d5f1::t_a4268959951632 132-147
+src/test/java/in/dtdl/dpb/mcp/ProtocolFixture.java
+  s_a70800db45d5f1::t_e4a2c4eee3a4ad 61-62
+  s_a70800db45d5f1::t_96c29083ea3c55 21
+src/test/java/in/dtdl/dpb/mcp/WmClientTest.java
+  s_a70800db45d5f1::t_118c39b7d24b9a 6
+  s_a70800db45d5f1::t_fb148afe7a3017 1-5,7-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9c0ebce0367fc62f02aeedbae5f18af14f6054f7",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

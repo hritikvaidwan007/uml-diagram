@@ -1,0 +1,65 @@
+README.md
+  s_db4548fa956618::t_1f164f1bb9e0c8 1-3
+puml-explainer/SKILL.md
+  s_db4548fa956618::t_922abde28e2c2c 1-122
+puml-explainer/assets/html-template.html
+  s_db4548fa956618::t_708cb5037a8cf6 1-297
+puml-explainer/assets/style.puml
+  s_db4548fa956618::t_03ff1eba83457a 1-67
+puml-explainer/examples/order-payment.cards.json
+  s_db4548fa956618::t_1291d7b193b9de 1-152
+puml-explainer/examples/order-payment.html
+  s_db4548fa956618::t_d96f3a59338b3f 1-297
+puml-explainer/examples/order-payment.puml
+  s_db4548fa956618::t_c42eb2ec3e06d6 1-95
+puml-explainer/examples/warehouse-dispatch.cards.json
+  s_db4548fa956618::t_04e1f3921766a8 1-105
+puml-explainer/examples/warehouse-dispatch.html
+  s_db4548fa956618::t_52ad647544cb26 1-297
+puml-explainer/examples/warehouse-dispatch.puml
+  s_db4548fa956618::t_4fad181e3911f1 1-79
+puml-explainer/out/agent-memory.cards.json
+  s_db4548fa956618::t_510ec627dd1b50 1-127
+puml-explainer/out/agent-memory.html
+  s_db4548fa956618::t_b7537d6ed4fcc9 1-282
+puml-explainer/out/agent-memory.puml
+  s_db4548fa956618::t_565b7d6109f073 1-79
+puml-explainer/out/agent-memory.svg
+  s_db4548fa956618::t_7c7272b1b9462b 1
+puml-explainer/out/agent-tool-calling.cards.json
+  s_db4548fa956618::t_d470e3352311fd 1-142
+puml-explainer/out/agent-tool-calling.html
+  s_db4548fa956618::t_d0c55c77ba613f 1-294
+puml-explainer/out/agent-tool-calling.puml
+  s_db4548fa956618::t_36949bbd3b6747 1-79
+puml-explainer/out/agent-tool-calling.svg
+  s_db4548fa956618::t_9678868c0b69c9 1
+puml-explainer/references/cards-schema.md
+  s_db4548fa956618::t_14654507b3259c 1-74
+puml-explainer/references/flow-recipe.md
+  s_db4548fa956618::t_dbcb79bf0bb485 1-93
+puml-explainer/references/palette.md
+  s_db4548fa956618::t_95cf6d00c437a0 1-91
+puml-explainer/references/sequence-recipe.md
+  s_db4548fa956618::t_9ddc50a11caf0b 1-102
+puml-explainer/scripts/build_html.sh
+  s_db4548fa956618::t_c4764571774f6f 1-67
+puml-explainer/scripts/render.sh
+  s_db4548fa956618::t_1329b8717b174f 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b7340523b514bd79318c8b58392265ee6fac87bf",
+  "prompts": {},
+  "sessions": {
+    "s_db4548fa956618": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "677e3f4d-9a66-444f-bd6f-9013f029bb59",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

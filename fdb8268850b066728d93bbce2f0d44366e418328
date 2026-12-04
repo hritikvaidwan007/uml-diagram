@@ -1,0 +1,51 @@
+src/main/java/in/dtdl/dpb/mcp/tools/contract/ContractTools.java
+  s_a70800db45d5f1::t_7428600895830d 75-77
+  s_a70800db45d5f1::t_4016ab928123fc 32-33
+  s_a70800db45d5f1::t_b7a0eb78b78471 97-99
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyTools.java
+  s_a70800db45d5f1::t_2027305f70f445 32
+  s_a70800db45d5f1::t_d4256eb5024c0b 134-137
+src/main/java/in/dtdl/dpb/mcp/tools/create/CreateTools.java
+  s_a70800db45d5f1::t_6588b3198f34e5 1-125
+src/main/java/in/dtdl/dpb/mcp/tools/release/ReleaseTools.java
+  s_a70800db45d5f1::t_b9cf0cc95d88f3 113-115
+  s_a70800db45d5f1::t_b0d3a1ae9131de 33-34
+  s_a70800db45d5f1::t_3b414908fbf735 81-85
+src/test/java/in/dtdl/dpb/mcp/AuthoringProtocolTest.java
+  s_a70800db45d5f1::t_74b153ba9e435f 118
+src/test/java/in/dtdl/dpb/mcp/SourceJourneyProtocolTest.java
+  s_a70800db45d5f1::t_8708a2635dcefe 70-71,74-75,77
+src/test/java/in/dtdl/dpb/mcp/DiscoveryProtocolTest.java
+  s_a70800db45d5f1::t_3a95ba16a47cb7 57-59
+src/test/java/in/dtdl/dpb/mcp/ReleaseProtocolTest.java
+  s_a70800db45d5f1::t_4b634ba22a88c2 36,38
+src/test/java/in/dtdl/dpb/mcp/JourneyProtocolTest.java
+  s_a70800db45d5f1::t_659606547640f5 48-50
+  s_a70800db45d5f1::t_5bd9bdb7eefede 64,97,103
+src/main/java/in/dtdl/dpb/mcp/tools/ideate/IdeateTools.java
+  s_a70800db45d5f1::t_65bea09cf7a468 12,18,21,24,28-31,38,53,66-69
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_a70800db45d5f1::t_5f1318e6bd306c 115
+  s_a70800db45d5f1::t_0626d80252cd29 90,94
+  s_a70800db45d5f1::t_9bee27a3ae8e2c 50-51
+  s_a70800db45d5f1::t_675ee87cf8973e 101,105
+  s_a70800db45d5f1::t_ea8b3d2a6a138b 122,125
+  s_a70800db45d5f1::t_dc63ea9fa5bd14 66,70
+  s_a70800db45d5f1::t_35726836d13535 132-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fdb8268850b066728d93bbce2f0d44366e418328",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
