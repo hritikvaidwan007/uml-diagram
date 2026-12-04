@@ -1,0 +1,93 @@
+{
+  "title": "Deploy Pipeline — Gate to Live",
+  "dim": {
+    "Green": "#C8E6C9",
+    "Teal": "#7FD1C1",
+    "Red": "#F2A0A0",
+    "Blue": "#C5DEF0"
+  },
+  "cards": [
+    {
+      "key": "Build passes · checksum signed",
+      "role": "Other",
+      "what": "The release artifact builds and is signed before anything can move.",
+      "why": "Signing is the integrity gate every later stage trusts.",
+      "nav": [
+        { "text": "Gate: smoke", "target": "Smoke tests green?" }
+      ],
+      "src": "dummy:ci/BuildStep.java:20"
+    },
+    {
+      "key": "Smoke tests green?",
+      "role": "Decision",
+      "what": "Fast sanity checks split the build from the promote-investigate fork.",
+      "why": "Cheap tests gate cheaply; deep checks cost minutes per run.",
+      "nav": [
+        { "text": "Yes: promote", "target": "Staging stable?" },
+        { "text": "No: investigate", "target": "Flaky test?" }
+      ],
+      "src": "dummy:ci/SmokeGate.java:41"
+    },
+    {
+      "key": "Staging stable?",
+      "role": "Decision",
+      "what": "Before production, the build must sit stable in the staging window.",
+      "why": "A staged soak catches regressions that unit tests miss.",
+      "nav": [
+        { "text": "Yes: canary", "target": "deploy to prod · → canary 10% first" },
+        { "text": "No: abort", "target": "staging flaky · → abort promote" }
+      ],
+      "src": "dummy:ci/StagingGate.java:55"
+    },
+    {
+      "key": "deploy to prod · → canary 10% first",
+      "role": "Function",
+      "what": "Production rollout starts at a 10% canary before widening.",
+      "why": "The canary bounds the blast radius of a bad release.",
+      "nav": [
+        { "text": "Ends at: live", "target": "LIVE · next release out" }
+      ],
+      "src": "dummy:deploy/Rollout.java:33"
+    },
+    {
+      "key": "LIVE · next release out",
+      "role": "Result",
+      "what": "The release is live; the pipeline returns to accepting the next build.",
+      "why": "One terminal shape for the happy path, whatever stage promoted it.",
+      "src": "dummy:deploy/Rollout.java:78"
+    },
+    {
+      "key": "staging flaky · → abort promote",
+      "role": "Rollback",
+      "what": "An unstable staging window stops the promotion instead of pushing through.",
+      "why": "Shipping on a shaky staging signal ships the flakiness, not the fix.",
+      "gotchas": ["The abort pages the owning team — check the paging policy before assuming the alarm went out."],
+      "src": "dummy:ci/StagingGate.java:67"
+    },
+    {
+      "key": "Flaky test?",
+      "role": "Decision",
+      "what": "A red smoke suite is triaged as flake vs. real failure before acting.",
+      "why": "Rerunning a real failure wastes the attempt budget and hides the break.",
+      "nav": [
+        { "text": "Yes: re-run", "target": "re-run suite · → 3 attempts max" },
+        { "text": "No: block", "target": "test failure · → block release" }
+      ],
+      "src": "dummy:ci/Triage.java:24"
+    },
+    {
+      "key": "re-run suite · → 3 attempts max",
+      "role": "Function",
+      "what": "Suspected flakes get up to three re-runs before being treated as real.",
+      "why": "A bounded budget stops flakes from burning the whole gate window.",
+      "src": "dummy:ci/Triage.java:38"
+    },
+    {
+      "key": "test failure · → block release",
+      "role": "Rollback",
+      "what": "A confirmed failure blocks the release outright; nothing promotes.",
+      "why": "The pipeline is only as safe as its strictest gate.",
+      "src": "dummy:ci/Triage.java:52"
+    }
+  ]
+}

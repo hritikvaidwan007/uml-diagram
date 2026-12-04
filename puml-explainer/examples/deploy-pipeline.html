@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deploy Pipeline — Gate to Live</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Helvetica, Arial, sans-serif; background:#f4f4f2; color:#1a1a1a; font-weight:normal; }
+  header { position:sticky; top:0; z-index:30; background:#fff; border-bottom:1px solid #ddd;
+           padding:10px 16px; display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:15px; margin:0; font-weight:normal; }
+  header .hint { font-size:11.5px; color:#777; }
+  header .zoom { margin-left:auto; display:flex; gap:6px; }
+  header .zoom button { font-size:13px; width:30px; height:28px; border:1px solid #bbb; background:#fff;
+                       border-radius:5px; cursor:pointer; color:#1a1a1a; }
+  header .zoom button:hover { background:#f0f0ee; }
+  #wrap { overflow:auto; height:calc(100vh - 50px); cursor:grab; position:relative; }
+  #wrap.panning { cursor:grabbing; }
+  #wrap > svg { transform-origin:0 0; display:block; margin:14px auto; }
+
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none;
+             align-items:center; justify-content:center; z-index:40; }
+  .overlay.open { display:flex; }
+  .card { background:#fff; border:1px solid #bbb; box-shadow:0 10px 40px rgba(0,0,0,.28);
+          width:min(380px,90vw); max-height:80vh; overflow:auto; }
+  .card .head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px;
+                padding:10px 14px; border-bottom:1px solid #eee; }
+  .card .title { font-size:13px; line-height:1.4; word-break:break-word; }
+  .chip { font-size:10px; border-radius:3px; padding:2px 7px; color:#fff; white-space:nowrap; }
+  .chip.Function { background:#4C9F50; } .chip.Event { background:#5B84B1; }
+  .chip.Decision { background:#FFC83C; color:#1a1a1a; } .chip.Rollback { background:#C0392B; }
+  .chip.Result { background:#2E9E8F; } .chip.Other { background:#999999; }
+  .card .body { padding:10px 14px; font-size:12.5px; line-height:1.5; }
+  .card .whatwhy b { display:block; font-size:10px; letter-spacing:.05em; color:#888;
+                     font-weight:normal; text-transform:uppercase; margin-top:6px; }
+  .card ul { margin:6px 0 6px 16px; padding:0; }
+  .card .gotchas { margin-top:8px; border:1px solid #D9C24B; background:#FFF2B2; }
+  .card .gotchas summary { cursor:pointer; padding:6px 10px; font-size:12px; }
+  .card .gotchas .gbody { padding:0 10px 8px; font-size:12px; }
+  .card .nav { margin-top:10px; padding-top:8px; border-top:1px dashed #ccc; font-size:12px; }
+  .card .nav a { color:#2E6FBF; text-decoration:underline; cursor:pointer; }
+  .card .src { margin-top:8px; font-size:11px; color:#666; font-family:ui-monospace,Menlo,monospace; }
+  .closex { border:none; background:none; font-size:16px; cursor:pointer; color:#999; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Deploy Pipeline — Gate to Live</h1>
+  <span class="hint">click a colored box · hover a legend word · wheel zoom · drag pan</span>
+  <span class="zoom">
+    <button id="zout" title="zoom out">−</button>
+    <button id="zin" title="zoom in">+</button>
+    <button id="zreset" title="reset view">⌂</button>
+  </span>
+</header>
+<div id="wrap"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="ACTIVITY" height="849px" preserveAspectRatio="none" style="width:886px;height:849px;background:#FFFFFF;" version="1.1" viewBox="0 0 886 849" width="886px" zoomAndPan="magnify"><title>Deploy Pipeline &#8212; Gate to Live</title><defs><filter height="1" id="bhxhe9yh5ji4t0" width="1" x="0" y="0"><feFlood flood-color="#C8E6C9" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter><filter height="1" id="bhxhe9yh5ji4t1" width="1" x="0" y="0"><feFlood flood-color="#7FD1C1" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter><filter height="1" id="bhxhe9yh5ji4t2" width="1" x="0" y="0"><feFlood flood-color="#F2A0A0" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter><filter height="1" id="bhxhe9yh5ji4t3" width="1" x="0" y="0"><feFlood flood-color="#C5DEF0" result="flood"/><feComposite in="SourceGraphic" in2="flood" operator="over"/></filter></defs><g><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="220.7939" x="331.2008" y="39.5352">Deploy Pipeline &#8212; Gate to Live</text><rect fill="#FFFFFF" fill-opacity="0.00000" height="168.4414" id="_legend" style="stroke:#000000;stroke-width:1;" width="193.6904" x="22" y="71.4883"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="36.6611" x="39" y="104.0234">Color</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="57.7432" x="95.5635" y="104.0234">Meaning</text><text fill="#000000" filter="url(#bhxhe9yh5ji4t0)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="40.1338" x="39" y="132.5117">Green</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4297" x="79.1338" y="132.5117">&#160;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="100.7959" x="95.5635" y="132.5117">Forward action</text><text fill="#000000" filter="url(#bhxhe9yh5ji4t1)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="28.4307" x="39" y="161">Teal</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4297" x="67.4307" y="161">&#160;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.1523" x="95.5635" y="161">Live outcome</text><text fill="#000000" filter="url(#bhxhe9yh5ji4t2)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="25.4639" x="39" y="189.4883">Red</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4297" x="64.4639" y="189.4883">&#160;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="98.0342" x="95.5635" y="189.4883">Abort or block</text><text fill="#000000" filter="url(#bhxhe9yh5ji4t3)" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="28.5879" x="39" y="217.9766">Blue</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="4.4297" x="67.5879" y="217.9766">&#160;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="103.127" x="95.5635" y="217.9766">Tagged release</text><line style="stroke:#000000;stroke-width:1;" x1="33" x2="204.6904" y1="84.4883" y2="84.4883"/><line style="stroke:#000000;stroke-width:1;" x1="33" x2="204.6904" y1="112.9766" y2="112.9766"/><line style="stroke:#000000;stroke-width:1;" x1="33" x2="204.6904" y1="141.4648" y2="141.4648"/><line style="stroke:#000000;stroke-width:1;" x1="33" x2="204.6904" y1="169.9531" y2="169.9531"/><line style="stroke:#000000;stroke-width:1;" x1="33" x2="204.6904" y1="198.4414" y2="198.4414"/><line style="stroke:#000000;stroke-width:1;" x1="33" x2="204.6904" y1="226.9297" y2="226.9297"/><line style="stroke:#000000;stroke-width:1;" x1="33" x2="33" y1="84.4883" y2="226.9297"/><line style="stroke:#000000;stroke-width:1;" x1="89.5635" x2="89.5635" y1="84.4883" y2="226.9297"/><line style="stroke:#000000;stroke-width:1;" x1="204.6904" x2="204.6904" y1="84.4883" y2="226.9297"/><ellipse cx="450.0266" cy="262.9297" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1;"/><rect fill="#FFFFFF" height="60" style="stroke:#333333;stroke-width:0.5;" width="140.165" x="379.9441" y="292.9297"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="79.3789" x="395.9441" y="319.71">Build passes</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="108.165" x="395.9441" y="333.71">checksum signed</text><polygon fill="#FFC83C" points="381.7717,373.8711,518.2815,373.8711,530.2815,386.8711,518.2815,399.8711,381.7717,399.8711,369.7717,386.8711,381.7717,373.8711" style="stroke:#333333;stroke-width:0.5;"/><text fill="#1A1A1A" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="124.5098" x="387.7717" y="390.6514">Smoke tests green?</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="23.6592" x="340.1125" y="377.918">Yes</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="18.9424" x="536.2815" y="377.918">No</text><rect fill="#E8E8E8" height="272.9766" style="stroke:#999999;stroke-width:1.5;" width="516.8057" x="11" y="409.8711"/><path d="M89.7725,409.8711 L89.7725,431.3594 L79.7725,441.3594 L11,441.3594 " fill="#FFFFFF" fill-opacity="0.00000" style="stroke:#999999;stroke-width:1.5;"/><text fill="#1A1A1A" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="56.7725" x="20" y="430.4063">Promote</text><polygon fill="#FFC83C" points="125.7,460.8477,234.2166,460.8477,246.2166,473.8477,234.2166,486.8477,125.7,486.8477,113.7,473.8477,125.7,460.8477" style="stroke:#333333;stroke-width:0.5;"/><text fill="#1A1A1A" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="96.5166" x="131.7" y="477.6279">Staging stable?</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="23.6592" x="84.0408" y="464.8945">Yes</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="18.9424" x="252.2166" y="464.8945">No</text><rect fill="#C8E6C9" height="60" style="stroke:#333333;stroke-width:0.5;" width="150.2617" x="23" y="496.8477"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="88.7305" x="39" y="523.6279">deploy to prod</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="118.2617" x="39" y="537.6279">&#8594; canary 10% first</text><rect fill="#7FD1C1" height="60" style="stroke:#333333;stroke-width:0.5;" width="131.6201" x="32.3208" y="576.8477"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="30.3516" x="48.3208" y="603.6279">LIVE</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="99.6201" x="48.3208" y="617.6279">next release out</text><path d="M350.3096,499.3594 L350.3096,522.8477 L330.3096,526.8477 L350.3096,530.8477 L350.3096,554.3359 A0,0 0 0 0 350.3096,554.3359 L507.8057,554.3359 A0,0 0 0 0 507.8057,554.3359 L507.8057,509.3594 L497.8057,499.3594 L350.3096,499.3594 A0,0 0 0 0 350.3096,499.3594 " fill="#FFF2B2" style="stroke:#D9C24B;stroke-width:0.5;"/><path d="M497.8057,499.3594 L497.8057,509.3594 L507.8057,509.3594 L497.8057,499.3594 " fill="#FFF2B2" style="stroke:#D9C24B;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="124.4961" x="362.3096" y="523.8945">flakiness paged to</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="113.9619" x="362.3096" y="540.3828">the owning team</text><rect fill="#F2A0A0" height="60" style="stroke:#333333;stroke-width:0.5;" width="137.0479" x="193.2617" y="496.8477"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="77.8203" x="209.2617" y="523.6279">staging flaky</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="105.0479" x="209.2617" y="537.6279">&#8594; abort promote</text><polygon fill="#FFC83C" points="179.9583,646.8477,191.9583,658.8477,179.9583,670.8477,167.9583,658.8477,179.9583,646.8477" style="stroke:#333333;stroke-width:0.5;"/><rect fill="#E8E8E8" height="214.9766" style="stroke:#999999;stroke-width:1.5;" width="327.3899" x="547.8057" y="409.8711"/><path d="M643.4902,409.8711 L643.4902,431.3594 L633.4902,441.3594 L547.8057,441.3594 " fill="#FFFFFF" fill-opacity="0.00000" style="stroke:#999999;stroke-width:1.5;"/><text fill="#1A1A1A" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="73.6846" x="556.8057" y="430.4063">Investigate</text><polygon fill="#FFC83C" points="677.6685,460.8477,757.3579,460.8477,769.3579,473.8477,757.3579,486.8477,677.6685,486.8477,665.6685,473.8477,677.6685,460.8477" style="stroke:#333333;stroke-width:0.5;"/><text fill="#1A1A1A" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="67.6895" x="683.6685" y="477.6279">Flaky test?</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="23.6592" x="636.0093" y="464.8945">Yes</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="18.9424" x="775.3579" y="464.8945">No</text><rect fill="#C8E6C9" height="60" style="stroke:#333333;stroke-width:0.5;" width="145.5928" x="565.2239" y="496.8477"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="70.8066" x="581.2239" y="523.6279">re-run suite</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="113.5928" x="581.2239" y="537.6279">&#8594; 3 attempts max</text><rect fill="#F2A0A0" height="60" style="stroke:#333333;stroke-width:0.5;" width="132.3789" x="730.8167" y="496.8477"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="64.5859" x="746.8167" y="523.6279">test failure</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="100.3789" x="746.8167" y="537.6279">&#8594; block release</text><ellipse cx="797.0061" cy="587.8477" fill="#FFFFFF" fill-opacity="0.00000" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"/><ellipse cx="797.0061" cy="587.8477" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"/><polygon fill="#FFC83C" points="450.0266,692.8477,462.0266,704.8477,450.0266,716.8477,438.0266,704.8477,450.0266,692.8477" style="stroke:#333333;stroke-width:0.5;"/><rect fill="#C5DEF0" height="60" style="stroke:#333333;stroke-width:0.5;" width="159.5928" x="370.2302" y="736.8477"/><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="127.5928" x="386.2302" y="763.6279">RELEASE TAGGED</text><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="79.3994" x="386.2302" y="777.6279">in changelog</text><ellipse cx="450.0266" cy="827.8477" fill="#FFFFFF" fill-opacity="0.00000" rx="11" ry="11" style="stroke:#222222;stroke-width:1;"/><ellipse cx="450.0266" cy="827.8477" fill="#222222" rx="6" ry="6" style="stroke:#222222;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="450.0266" x2="450.0266" y1="272.9297" y2="292.9297"/><polygon fill="#333333" points="446.0266,282.9297,450.0266,292.9297,454.0266,282.9297,450.0266,286.9297" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="98.1309" x2="98.1309" y1="556.8477" y2="576.8477"/><polygon fill="#333333" points="94.1309,566.8477,98.1309,576.8477,102.1309,566.8477,98.1309,570.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="113.7" x2="98.1309" y1="473.8477" y2="473.8477"/><line style="stroke:#333333;stroke-width:1;" x1="98.1309" x2="98.1309" y1="473.8477" y2="496.8477"/><polygon fill="#333333" points="94.1309,486.8477,98.1309,496.8477,102.1309,486.8477,98.1309,490.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="246.2166" x2="261.7856" y1="473.8477" y2="473.8477"/><line style="stroke:#333333;stroke-width:1;" x1="261.7856" x2="261.7856" y1="473.8477" y2="496.8477"/><polygon fill="#333333" points="257.7856,486.8477,261.7856,496.8477,265.7856,486.8477,261.7856,490.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="98.1309" x2="98.1309" y1="636.8477" y2="658.8477"/><line style="stroke:#333333;stroke-width:1;" x1="98.1309" x2="167.9583" y1="658.8477" y2="658.8477"/><polygon fill="#333333" points="157.9583,654.8477,167.9583,658.8477,157.9583,662.8477,161.9583,658.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="261.7856" x2="261.7856" y1="556.8477" y2="658.8477"/><line style="stroke:#333333;stroke-width:1;" x1="261.7856" x2="191.9583" y1="658.8477" y2="658.8477"/><polygon fill="#333333" points="201.9583,654.8477,191.9583,658.8477,201.9583,662.8477,197.9583,658.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="797.0061" x2="797.0061" y1="556.8477" y2="576.8477"/><polygon fill="#333333" points="793.0061,566.8477,797.0061,576.8477,801.0061,566.8477,797.0061,570.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="665.6685" x2="638.0203" y1="473.8477" y2="473.8477"/><line style="stroke:#333333;stroke-width:1;" x1="638.0203" x2="638.0203" y1="473.8477" y2="496.8477"/><polygon fill="#333333" points="634.0203,486.8477,638.0203,496.8477,642.0203,486.8477,638.0203,490.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="769.3579" x2="797.0061" y1="473.8477" y2="473.8477"/><line style="stroke:#333333;stroke-width:1;" x1="797.0061" x2="797.0061" y1="473.8477" y2="496.8477"/><polygon fill="#333333" points="793.0061,486.8477,797.0061,496.8477,801.0061,486.8477,797.0061,490.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="638.0203" x2="638.0203" y1="556.8477" y2="704.8477"/><line style="stroke:#333333;stroke-width:1;" x1="638.0203" x2="462.0266" y1="704.8477" y2="704.8477"/><polygon fill="#333333" points="472.0266,700.8477,462.0266,704.8477,472.0266,708.8477,468.0266,704.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="369.7717" x2="179.9583" y1="386.8711" y2="386.8711"/><line style="stroke:#333333;stroke-width:1;" x1="179.9583" x2="179.9583" y1="386.8711" y2="460.8477"/><polygon fill="#333333" points="175.9583,450.8477,179.9583,460.8477,183.9583,450.8477,179.9583,454.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="530.2815" x2="717.5132" y1="386.8711" y2="386.8711"/><line style="stroke:#333333;stroke-width:1;" x1="717.5132" x2="717.5132" y1="386.8711" y2="460.8477"/><polygon fill="#333333" points="713.5132,450.8477,717.5132,460.8477,721.5132,450.8477,717.5132,454.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="179.9583" x2="179.9583" y1="670.8477" y2="704.8477"/><line style="stroke:#333333;stroke-width:1;" x1="179.9583" x2="438.0266" y1="704.8477" y2="704.8477"/><polygon fill="#333333" points="428.0266,700.8477,438.0266,704.8477,428.0266,708.8477,432.0266,704.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="450.0266" x2="450.0266" y1="352.9297" y2="373.8711"/><polygon fill="#333333" points="446.0266,363.8711,450.0266,373.8711,454.0266,363.8711,450.0266,367.8711" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="450.0266" x2="450.0266" y1="716.8477" y2="736.8477"/><polygon fill="#333333" points="446.0266,726.8477,450.0266,736.8477,454.0266,726.8477,450.0266,730.8477" style="stroke:#333333;stroke-width:1;"/><line style="stroke:#333333;stroke-width:1;" x1="450.0266" x2="450.0266" y1="796.8477" y2="816.8477"/><polygon fill="#333333" points="446.0266,806.8477,450.0266,816.8477,454.0266,806.8477,450.0266,810.8477" style="stroke:#333333;stroke-width:1;"/><!--SRC=[TLJHRjem57ttLrmLJMeVfW7jkXOgfX0ILebLLQacJUB5n3V1mh4Zsu6oCMbF-u1fNzWlcHsoadRKaI3oFRxtd7ElOxaL22CiXDh0BIzGS8dm-FCFZAb5i0ecV8N4BBaigAOvp6copBGg9GkLK1fQSRKQ28OfBOMDbRHJ_WsXS_PAq6vSQQbqJaK3CLrGfjPSPf1IOPgbwwfQeePsOx-WZ7dyUMClq5gjQuQdrIADA4qiNt6xWUy4OFYA8XTHcg5-dWN0Sx-XES8d52kqFA5kSyHfhYGxa2kyE0qRW8Cfww3FN8SwWN_8ZoRh6sNn4DdkiFiIrQmokWoxPqFop31jkULA7jOVNVZdfVxBQjNw_sTfNKxI6vPSC9VV63GpcImmMPeo1yCpYQnFU0h7qrmjtM2XiGOoZIW_de1Te8JZhsXEo9xRqQrMkHDpv5XM1otDV9jTgRd0vwTQuKLq7bxss6wGtTWMMh6PVFpr6n8ggTv0f_q6KgwDxPFMXtZK2JkzoVMNQ2ObFbZGA90Q15MwEBgvW-CRvVB6tQ0Tj7kchfqAkjpiqjAvqjQNyHpxHBfVq3nRM6UHXxbxP8op8aFc-BXDHnVKMleq5cbEK3Bmf_mBJvs9-x8D4wxbobd5Cxet8lOaAWSFcw3nhIubc99Rt74z1MejveMpFASFXmJwREx2SL7g-inSg6JvpvU-Qx0gzaoh_rRuVXJ5xTvTD8c2QGJtmNWSZMPE8IGBAZCKAgiF4e6Pr-lUGM1goRQQeErdfDwGBTbU-GzBhvOm6Fl1k7hdzmQmZPLUKysgQwla7hnhu-0UgNZ2-i-LxsAYSjmZToe7TyYUW47LFpV5bT06WqhKO2XAVCBUqyotiJPZw_Nl1Fq5]--></g></svg></div>
+<div class="overlay" id="ov"><div class="card" id="card"></div></div>
+
+<script>
+/* Payload is inlined by build_html.sh as a const (one JS block total —
+   a separate JSON script block would show as raw text in non-browser viewers). */
+const P = {"title": "Deploy Pipeline — Gate to Live", "cards": [{"key": "Build passes · checksum signed", "role": "Other", "what": "The release artifact builds and is signed before anything can move.", "why": "Signing is the integrity gate every later stage trusts.", "nav": [{"text": "Gate: smoke", "target": "Smoke tests green?"}], "src": "dummy:ci/BuildStep.java:20"}, {"key": "Smoke tests green?", "role": "Decision", "what": "Fast sanity checks split the build from the promote-investigate fork.", "why": "Cheap tests gate cheaply; deep checks cost minutes per run.", "nav": [{"text": "Yes: promote", "target": "Staging stable?"}, {"text": "No: investigate", "target": "Flaky test?"}], "src": "dummy:ci/SmokeGate.java:41"}, {"key": "Staging stable?", "role": "Decision", "what": "Before production, the build must sit stable in the staging window.", "why": "A staged soak catches regressions that unit tests miss.", "nav": [{"text": "Yes: canary", "target": "deploy to prod · → canary 10% first"}, {"text": "No: abort", "target": "staging flaky · → abort promote"}], "src": "dummy:ci/StagingGate.java:55"}, {"key": "deploy to prod · → canary 10% first", "role": "Function", "what": "Production rollout starts at a 10% canary before widening.", "why": "The canary bounds the blast radius of a bad release.", "nav": [{"text": "Ends at: live", "target": "LIVE · next release out"}], "src": "dummy:deploy/Rollout.java:33"}, {"key": "LIVE · next release out", "role": "Result", "what": "The release is live; the pipeline returns to accepting the next build.", "why": "One terminal shape for the happy path, whatever stage promoted it.", "src": "dummy:deploy/Rollout.java:78"}, {"key": "staging flaky · → abort promote", "role": "Rollback", "what": "An unstable staging window stops the promotion instead of pushing through.", "why": "Shipping on a shaky staging signal ships the flakiness, not the fix.", "gotchas": ["The abort pages the owning team — check the paging policy before assuming the alarm went out."], "src": "dummy:ci/StagingGate.java:67"}, {"key": "Flaky test?", "role": "Decision", "what": "A red smoke suite is triaged as flake vs. real failure before acting.", "why": "Rerunning a real failure wastes the attempt budget and hides the break.", "nav": [{"text": "Yes: re-run", "target": "re-run suite · → 3 attempts max"}, {"text": "No: block", "target": "test failure · → block release"}], "src": "dummy:ci/Triage.java:24"}, {"key": "re-run suite · → 3 attempts max", "role": "Function", "what": "Suspected flakes get up to three re-runs before being treated as real.", "why": "A bounded budget stops flakes from burning the whole gate window.", "src": "dummy:ci/Triage.java:38"}, {"key": "test failure · → block release", "role": "Rollback", "what": "A confirmed failure blocks the release outright; nothing promotes.", "why": "The pipeline is only as safe as its strictest gate.", "src": "dummy:ci/Triage.java:52"}], "dim": {"Green": "#C8E6C9", "Teal": "#7FD1C1", "Red": "#F2A0A0", "Blue": "#C5DEF0"}};
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('wrap').querySelector('svg');
+const wrap = document.getElementById('wrap');
+const ov = document.getElementById('ov'), card = document.getElementById('card');
+
+/* ── build the index of clickable shapes + text labels, from the inline SVG ── */
+function unescape(s){ const t=document.createElement('i'); t.innerHTML=s; return t.textContent; }
+
+// candidate target shapes: every filled box rect + every decision polygon.
+const shapes = [...svg.querySelectorAll('rect'), ...svg.querySelectorAll('polygon')].filter(el => {
+  const fill = (el.getAttribute('fill')||'').toLowerCase();
+  if (!fill || fill === 'none' || fill === '#000000') return false;
+  const bb = el.getBBox();
+  return bb.width > 4 && bb.height > 4;
+}).map(el => {
+  const bb = el.getBBox();
+  return { el, x:bb.x, y:bb.y, w:bb.width, h:bb.height, area:bb.width*bb.height,
+           fill:(el.getAttribute('fill')||'').toLowerCase() };
+});
+
+// text labels, with their position.
+const texts = [...svg.querySelectorAll('text')].map(el => ({
+  el, x:parseFloat(el.getAttribute('x')||0), y:parseFloat(el.getAttribute('y')||0),
+  t:unescape(el.textContent).replace(/\s+/g,' ').trim()
+})).filter(t => t.t);
+
+// a card key is the full label: multi-line labels joined with " · ".
+// Binding: every line must appear as consecutive <text> nodes at the same x.
+// All matching shapes are hotzones for the card (duplicate-identical labels
+// — e.g. two ROLLBACK boxes — all become clickable to the same card).
+function shapesForKey(lines){
+  const out = [];
+  const cands = texts.filter(t => t.t === lines[0]);
+  for (const c of cands){
+    let good = true, px = c.x, py = c.y;
+    for (let i = 1; i < lines.length; i++){
+      const found = texts.find(t => t.t === lines[i] && Math.abs(t.x - px) < 1 && t.y > py);
+      if (!found){ good = false; break; }
+      px = found.x; py = found.y;
+    }
+    if (!good) continue;
+    const px0 = c.x + 2, py0 = c.y - 3;              // top-left-ish of the label
+    let best = null;
+    for (const sh of shapes){
+      if (px0 >= sh.x && px0 <= sh.x + sh.w && py0 >= sh.y - 2 && py0 <= sh.y + sh.h){
+        if (!best || sh.area < best.area) best = sh;
+      }
+    }
+    if (best && !out.includes(best)) out.push(best);
+  }
+  return out;
+}
+
+const hotG = document.createElementNS(NS, 'g');
+hotG.id = 'pume-hot';
+svg.appendChild(hotG);
+
+let ring = [], suppressClick = false;
+// legend zone (skip these when dimming): union of the dim-word chip bboxes
+let lzone = null;
+if (P.dim){
+  const boxes = Object.keys(P.dim)
+    .map(w => texts.find(t => t.t === w))
+    .filter(Boolean).map(t => t.el.getBBox());
+  if (boxes.length) lzone = {
+    x: Math.min(...boxes.map(b => b.x)) - 6, y: Math.min(...boxes.map(b => b.y)) - 6,
+    x2: Math.max(...boxes.map(b => b.x + b.width)) + 6,
+    y2: Math.max(...boxes.map(b => b.y + b.height)) + 6
+  };
+}
+function inZone(bb){ return lzone && bb.x >= lzone.x - 2 && bb.y >= lzone.y - 2 && bb.x + bb.width <= lzone.x2 && bb.y + bb.height <= lzone.y2; }
+P.cards.forEach(c => {
+  const lines = c.key.split(' · ');
+  const matched = shapesForKey(lines);
+  const boxes = matched.length ? matched : (() => {
+    const t = texts.find(t2 => t2.t === lines[0]);
+    return t ? [t.el.getBBox()] : [];            // no containing shape → label bbox (sequence msgs)
+  })();
+  if (!boxes.length) return;                      // unmatched key → not clickable
+  c._hots = boxes.map(b => {
+    // shape entries carry (x,y,w,h); text bboxes carry (x,y,width,height)
+    const isShape = b.w !== undefined;
+    const bx = isShape ? b.x : b.x - 4, by = isShape ? b.y : b.y - 4;
+    const bw = isShape ? b.w : b.width + 8, bh = isShape ? b.h : b.height + 8;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', bx); r.setAttribute('y', by);
+    r.setAttribute('width', bw); r.setAttribute('height', bh);
+    r.setAttribute('fill', 'transparent'); r.style.cursor = 'pointer';
+    r.addEventListener('click', () => { if (suppressClick) return; openCard(c); });
+    hotG.appendChild(r);
+    return r;
+  });
+  c._hot = c._hots[0];
+});
+
+// legend word-chip hover hotzones: find the text with the word, hotzone = its bbox.
+(P.dim ? Object.entries(P.dim) : []).forEach(([word, hex]) => {
+  const hit = texts.find(t => t.t === word);
+  if (!hit) return;
+  const bb = hit.el.getBBox();
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('x', bb.x - 3); r.setAttribute('y', bb.y - 3);
+  r.setAttribute('width', bb.width + 6); r.setAttribute('height', bb.height + 6);
+  r.setAttribute('fill', 'transparent'); r.style.cursor = 'help';
+  r.addEventListener('mouseenter', () => dim(hex));
+  r.addEventListener('mouseleave', clearDim);
+  hotG.appendChild(r);
+});
+
+/* ── card modal ── */
+function esc(s){ const d=document.createElement('i'); d.textContent=s; return d.innerHTML; }
+function cardHTML(c){
+  const nav = (c.nav||[]).map(n => '<a data-t="'+esc(n.target)+'">→ '+esc(n.text)+'</a>').join(' &nbsp; ');
+  return '<div class="head"><span class="title">'+esc(c.key)+'</span>'
+    + '<span class="chip '+esc(c.role)+'">'+esc(c.role)+'</span>'
+    + '<button class="closex" id="cx">×</button></div>'
+    + '<div class="body">'
+    + '<div class="whatwhy">'
+    + (c.what?'<b>What</b>'+esc(c.what):'')
+    + (c.why?'<b>Why</b>'+esc(c.why):'')
+    + '</div>'
+    + ((c.bullets||[]).length?'<ul>'+c.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')
+    + ((c.gotchas||[]).length?'<details class="gotchas"><summary>⚠ Gotcha'+(c.gotchas.length>1?'s':'')+'</summary><div class="gbody">'+c.gotchas.map(g=>'• '+esc(g)).join('<br>')+'</div></details>':'')
+    + (nav?'<div class="nav">'+nav+'</div>':'')
+    + (c.src?'<div class="src">📄 '+esc(c.src)+'</div>':'')
+    + '</div>';
+}
+function openCard(c){
+  card.innerHTML = cardHTML(c);
+  ov.classList.add('open');
+  document.getElementById('cx').onclick = closeCard;
+  card.querySelectorAll('a[data-t]').forEach(a => a.onclick = () => {
+    const t = P.cards.find(x => x.key === a.dataset.t);
+    if (t){ openCard(t); pulse(t); }
+  });
+  ring.forEach(r => { r.removeAttribute('stroke'); r.removeAttribute('stroke-width'); });
+  ring = c._hots || [];
+  ring.forEach(r => { r.setAttribute('stroke','#2E9E8F'); r.setAttribute('stroke-width','3'); });
+}
+function pulse(c){
+  (c._hots || []).forEach(h => {
+    const p = document.createElementNS(NS, 'rect');
+    p.setAttribute('x', h.getAttribute('x'));
+    p.setAttribute('y', h.getAttribute('y'));
+    p.setAttribute('width', h.getAttribute('width'));
+    p.setAttribute('height', h.getAttribute('height'));
+    p.setAttribute('fill','none'); p.setAttribute('stroke','#FFC83C'); p.setAttribute('stroke-width','4');
+    hotG.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  });
+}
+function closeCard(){
+  ov.classList.remove('open');
+  ring.forEach(r => { r.removeAttribute('stroke'); r.removeAttribute('stroke-width'); });
+  ring = [];
+}
+ov.addEventListener('click', e => { if (e.target === ov) closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+
+/* ── legend hover dim: fade everything except this color's shapes ── */
+// PlantUML wraps all diagram content in the first <g> child of <svg>; our hotG
+// is appended as a sibling. Dim targets the content group's shapes, not svg.children.
+const contentG = [...svg.children].find(el => el.tagName === 'g' && el !== hotG);
+function dim(hex){
+  const H = hex.toLowerCase();
+  for (const el of contentG.children){
+    const t = el.tagName;
+    if (t === 'defs' || t === 'title') continue;
+    let bb; try { bb = el.getBBox(); } catch(e){ continue; }
+    if (inZone(bb)) continue;                              // legend table zone — stay put
+    if (['rect','polygon','path','circle','ellipse'].includes(t)){
+      const fill = (el.getAttribute('fill')||'#FFFFFF').toLowerCase();
+      el.style.opacity = (fill === H) ? 1 : 0.15;
+    } else if (t === 'text'){ el.style.opacity = 0.15; }
+  }
+}
+function clearDim(){
+  for (const el of contentG.children)
+    if (el.tagName!=='defs' && el.tagName!=='title') el.style.opacity='';
+}
+
+/* ── zoom & pan ── */
+// Transform: translate(tx,ty) scale(s), transform-origin 0 0, so screen
+// position of content point c (svg layout coords) is  P = L + tx + s·c,
+// where L = the svg's untransformed top-left on screen (invariant while
+// zooming/panning, excluding scroll).  The live bbox gives L: B.left =
+// L + tx, i.e. L = B.left − tx.  Two traps that broke this before:
+//   1. transform-origin: #diagram never matched the (id-less) inline svg,
+//      so origin fell back to 50% 50% and each tick scaled around the
+//      center while the math assumed 0 0 → the diagram flies off-screen.
+//   2. offsetLeft/offsetWidth are undefined on SVG elements (NaN) — use the
+//      live bbox instead.  q below is P − L, same frame as tx.
+let s = 1, tx = 0, ty = 0;
+function apply(){ svg.style.transform = 'translate('+tx+'px,'+ty+'px) scale('+s+')'; }
+function zoomAt(qx, qy, f){ tx = qx - f*(qx - tx); ty = qy - f*(qy - ty); s *= f; apply(); }
+function wheelAnchor(clientX, clientY){
+  const B = svg.getBoundingClientRect();
+  return [ clientX - B.left + tx, clientY - B.top + ty ];   // = P − L
+}
+wrap.addEventListener('wheel', e => {
+  e.preventDefault();
+  // One fixed step per event made two-finger trackpad zoom feel jumpy:
+  // a gentle flick fires many small-delta events, each of which used to
+  // apply a full step. Map zoom to delta magnitude, clamped so mouse ticks
+  // still zoom visibly while trackpad flicks zoom gently.
+  const step = Math.max(-0.35, Math.min(0.35, -e.deltaY * 0.004));
+  const [qx, qy] = wheelAnchor(e.clientX, e.clientY);
+  zoomAt(qx, qy, Math.exp(step));
+}, { passive:false });
+let panning=false, px0=0, py0=0, moved=0;
+wrap.addEventListener('pointerdown', e => { panning=true; px0=e.clientX; py0=e.clientY; moved=0; wrap.classList.add('panning'); });
+wrap.addEventListener('pointermove', e => {
+  if (!panning) return;
+  const dx=e.clientX-px0, dy=e.clientY-py0;
+  moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  tx+=dx; ty+=dy; px0=e.clientX; py0=e.clientY; apply();
+});
+wrap.addEventListener('pointerup', () => {
+  panning=false; wrap.classList.remove('panning');
+  suppressClick = moved > 4;
+  setTimeout(() => { suppressClick = false; }, 0);
+});
+wrap.addEventListener('click', e => { if (suppressClick){ e.stopPropagation(); e.preventDefault(); } }, true);
+// Buttons zoom around the layout center: q = P(center) − L = tx + B.width/2.
+function centerQ(){ const B=svg.getBoundingClientRect(); return [tx + B.width/2, ty + B.height/2]; }
+document.getElementById('zin').onclick  = () => { const [qx,qy]=centerQ(); zoomAt(qx, qy, 1.25); };
+document.getElementById('zout').onclick = () => { const [qx,qy]=centerQ(); zoomAt(qx, qy, 0.8); };
+document.getElementById('zreset').onclick = () => { s=1; tx=0; ty=0; apply(); };
+</script>
+</body>
+</html>

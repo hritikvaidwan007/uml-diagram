@@ -261,8 +261,13 @@ function wheelAnchor(clientX, clientY){
 }
 wrap.addEventListener('wheel', e => {
   e.preventDefault();
+  // One fixed step per event made two-finger trackpad zoom feel jumpy:
+  // a gentle flick fires many small-delta events, each of which used to
+  // apply a full step. Map zoom to delta magnitude, clamped so mouse ticks
+  // still zoom visibly while trackpad flicks zoom gently.
+  const step = Math.max(-0.35, Math.min(0.35, -e.deltaY * 0.004));
   const [qx, qy] = wheelAnchor(e.clientX, e.clientY);
-  zoomAt(qx, qy, e.deltaY < 0 ? 1.12 : 1/1.12);
+  zoomAt(qx, qy, Math.exp(step));
 }, { passive:false });
 let panning=false, px0=0, py0=0, moved=0;
 wrap.addEventListener('pointerdown', e => { panning=true; px0=e.clientX; py0=e.clientY; moved=0; wrap.classList.add('panning'); });

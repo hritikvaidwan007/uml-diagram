@@ -1,0 +1,64 @@
+@startuml
+title Deploy Pipeline — Gate to Live
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontStyle normal
+skinparam Shadowing false
+skinparam roundCorner 0
+skinparam padding 6
+skinparam ArrowColor #333333
+
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontName Helvetica
+  DiamondBackgroundColor #FFC83C
+  DiamondBorderColor #333333
+  DiamondFontColor #1A1A1A
+}
+
+skinparam NoteBackgroundColor #FFF2B2
+skinparam NoteBorderColor #D9C24B
+
+skinparam partition {
+  BackgroundColor #E8E8E8
+  BorderColor #999999
+  FontColor #1A1A1A
+}
+
+start
+:Build passes\nchecksum signed;
+if (Smoke tests green?) then (Yes)
+partition "Promote" {
+if (Staging stable?) then (Yes)
+#C8E6C9:deploy to prod\n→ canary 10% first;
+#7FD1C1:LIVE\nnext release out;
+else (No)
+#F2A0A0:staging flaky\n→ abort promote;
+note right
+  flakiness paged to
+  the owning team
+end note
+endif
+}
+else (No)
+partition "Investigate" {
+if (Flaky test?) then (Yes)
+#C8E6C9:re-run suite\n→ 3 attempts max;
+else (No)
+#F2A0A0:test failure\n→ block release;
+stop
+endif
+}
+endif
+#C5DEF0:RELEASE TAGGED\nin changelog;
+stop
+
+legend top left
+|Color|Meaning|
+|<back:#C8E6C9>Green</back> |Forward action|
+|<back:#7FD1C1>Teal</back> |Live outcome|
+|<back:#F2A0A0>Red</back> |Abort or block|
+|<back:#C5DEF0>Blue</back> |Tagged release|
+endlegend
+@enduml
