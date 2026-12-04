@@ -1,0 +1,102 @@
+{
+  "title": "Refund Flow — Request to Payout",
+  "dim": {
+    "Green": "#C8E6C9",
+    "Blue": "#C5DEF0",
+    "Red": "#F2A0A0",
+    "Teal": "#7FD1C1"
+  },
+  "cards": [
+    {
+      "key": "Refund requested",
+      "role": "Other",
+      "what": "The customer opens a refund for a completed order.",
+      "why": "Nothing moves until a request exists.",
+      "nav": [
+        { "text": "Then: reason check", "target": "Refund reason?" }
+      ],
+      "src": "dummy:RefundController.java:18"
+    },
+    {
+      "key": "Refund reason?",
+      "role": "Decision",
+      "what": "Splits the request into a policy path and an exception path.",
+      "why": "Most refunds are rule-driven; the odd ones need a human.",
+      "nav": [
+        { "text": "Policy path", "target": "checkPolicy() · → match refund rule" },
+        { "text": "Exception path", "target": "escalateReview() · → flag for agent" }
+      ],
+      "src": "dummy:RefundRouter.java:41"
+    },
+    {
+      "key": "checkPolicy() · → match refund rule",
+      "role": "Function",
+      "what": "Looks up the refund rule for the order and tests whether it matches.",
+      "why": "Rules keep the common cases fully automatic.",
+      "nav": [
+        { "text": "Match: queue it", "target": "REFUND QUEUED · event recorded" },
+        { "text": "No match: reject", "target": "rule not matched · request rejected" }
+      ],
+      "src": "dummy:RefundPolicy.java:67"
+    },
+    {
+      "key": "Rule match?",
+      "role": "Decision",
+      "what": "Yes queues the refund, No rejects the request.",
+      "why": "Only matched rules are auto-approved.",
+      "src": "dummy:RefundPolicy.java:79"
+    },
+    {
+      "key": "REFUND QUEUED · event recorded",
+      "role": "Event",
+      "what": "The refund enters the payout queue and an event is recorded.",
+      "why": "The event is the single source of truth for downstream systems.",
+      "nav": [
+        { "text": "Ends at: payout", "target": "payout scheduled · in customer statement" }
+      ],
+      "src": "dummy:RefundEvents.java:24"
+    },
+    {
+      "key": "rule not matched · request rejected",
+      "role": "Rollback",
+      "what": "No matching rule: the request is rejected, nothing is refunded.",
+      "why": "Rejecting cleanly beats a wrong auto-payout.",
+      "gotchas": ["The customer is told which rule failed so they can appeal."],
+      "src": "dummy:RefundPolicy.java:91"
+    },
+    {
+      "key": "escalateReview() · → flag for agent",
+      "role": "Function",
+      "what": "Exception refunds are flagged for an agent instead of auto-decided.",
+      "why": "Edge cases deserve a human, not a rule.",
+      "nav": [
+        { "text": "Then: approval", "target": "REFUND APPROVED · event recorded" }
+      ],
+      "src": "dummy:ReviewQueue.java:33"
+    },
+    {
+      "key": "REFUND APPROVED · event recorded",
+      "role": "Event",
+      "what": "The agent's approval is recorded as an event, same as the policy path.",
+      "why": "One event type, two origins — downstream code stays simple.",
+      "nav": [
+        { "text": "Ends at: payout", "target": "payout scheduled · in customer statement" }
+      ],
+      "src": "dummy:RefundEvents.java:52"
+    },
+    {
+      "key": "payout scheduled · in customer statement",
+      "role": "Result",
+      "what": "Both paths converge on a scheduled payout the customer can see.",
+      "why": "The statement is where the refund becomes real to the customer.",
+      "src": "dummy:PayoutScheduler.java:15"
+    },
+    {
+      "key": "agent decides on · edge cases",
+      "role": "Other",
+      "what": "Sticky note: the exception path is where judgment lives.",
+      "why": "The note keeps the reader from assuming everything is automatic.",
+      "src": "dummy:ReviewQueue.java:40"
+    }
+  ]
+}

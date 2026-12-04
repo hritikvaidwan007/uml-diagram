@@ -1,0 +1,78 @@
+@startuml
+title Config and Credentials — Resolution by Priority
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontStyle normal
+skinparam Shadowing false
+skinparam roundCorner 0
+skinparam padding 6
+skinparam ArrowColor #333333
+
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontName Helvetica
+  DiamondBackgroundColor #FFC83C
+  DiamondBorderColor #333333
+  DiamondFontColor #1A1A1A
+}
+
+skinparam NoteBackgroundColor #FFF2B2
+skinparam NoteBorderColor #D9C24B
+
+skinparam partition {
+  BackgroundColor #E8E8E8
+  BorderColor #999999
+  FontColor #1A1A1A
+}
+
+start
+:App boots\nlook up each key;
+if (CLI flag set?) then (Yes)
+#C8E6C9:cli flag value\n→ wins, skip all sources;
+#7FD1C1:VALUE RESOLVED\npriority 1 · cli flag;
+else (No)
+partition "Remote sources" {
+if (Config server has key?) then (Yes)
+#C8E6C9:fetch from config server\n→ poll, cached 60s;
+#7FD1C1:VALUE RESOLVED\npriority 2 · config server;
+else (No)
+#F2A0A0:server miss\n→ next source;
+if (Secret manager has key?) then (Yes)
+#C8E6C9:read secret\n→ decrypt, memory only;
+note right
+  held in memory only
+  never written to disk
+end note
+#C5DEF0:SECRET CACHED\n1 read · short TTL;
+else (No)
+partition "Local sources" {
+if (.env defines key?) then (Yes)
+#C8E6C9:parse .env\n→ first match wins;
+#7FD1C1:VALUE RESOLVED\npriority 4 · .env file;
+else (No)
+#E8E8E8:use built-in default\n→ documented in code;
+#F2A0A0:NO EXTERNAL VALUE\nflagged in startup log;
+note right
+  names the key in the
+  startup log
+end note
+endif
+}
+endif
+endif
+}
+endif
+:VALUE INJECTED\ninto app at startup;
+stop
+
+legend top left
+|Color|Meaning|
+|<back:#C8E6C9>Green</back> |Value source|
+|<back:#C5DEF0>Blue</back> |Cached secret|
+|<back:#FFC83C>Amber</back> |Decision|
+|<back:#F2A0A0>Red</back> |Miss or flagged|
+|<back:#7FD1C1>Teal</back> |Resolved value|
+|<back:#E8E8E8>Gray</back> |Fallback default|
+endlegend
+@enduml

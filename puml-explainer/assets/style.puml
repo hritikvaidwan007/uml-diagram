@@ -1,0 +1,67 @@
+@startuml
+' puml-explainer house style — copy this preamble into every flow .puml,
+' then add title, start/flow (with sections where the flow branches into
+' named paths), and the legend for that diagram's meanings.
+' Pinned to PlantUML 1.2025.1 (newer jars silently drop #HEX:label colors).
+
+title <Short Name — Subtitle>
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontStyle normal
+skinparam Shadowing false
+skinparam roundCorner 0
+skinparam padding 6
+skinparam ArrowColor #333333
+
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontName Helvetica
+  DiamondBackgroundColor #FFC83C
+  DiamondBorderColor #333333
+  DiamondFontColor #1A1A1A
+}
+
+skinparam NoteBackgroundColor #FFF2B2
+skinparam NoteBorderColor #D9C24B
+
+skinparam partition {
+  BackgroundColor #E8E8E8
+  BorderColor #999999
+  FontColor #1A1A1A
+}
+
+' Palette (see references/palette.md):
+' green #C8E6C9 fn · blue #C5DEF0 event · amber #FFC83C decision
+' red #F2A0A0 fail · teal #7FD1C1 result · gray #E8E8E8 routing
+
+' --- Sections (partition blocks) — a small gray chip labels each named path ---
+' Use `partition "name" { … }` (NOT the `|name|` swimlane form, which draws a
+' full-width gray header band). The reference look is the small chip.
+start
+:trigger;
+if (Which path?) then (A)
+partition "Path A name" {
+' … path A boxes …
+}
+else (B)
+partition "Path B name" {
+' … path B boxes …
+}
+endif
+' --- Shared tail goes below the partitions, un-sectioned ---
+if (final decision?) then (…)
+' …
+else (…)
+' …
+endif
+stop
+
+' --- Legend: cheerful word chips via <back:#HEX> ---
+legend top left
+|Color|Meaning|
+|<back:#C8E6C9>Green</back> |<meaning 1>|
+|<back:#C5DEF0>Blue</back> |<meaning 2>|
+|<back:#FFC83C>Amber</back> |Decision|
+endlegend
+@enduml

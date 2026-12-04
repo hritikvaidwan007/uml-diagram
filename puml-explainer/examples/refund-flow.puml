@@ -1,0 +1,68 @@
+@startuml
+title Refund Flow — Request to Payout
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontStyle normal
+skinparam Shadowing false
+skinparam roundCorner 0
+skinparam padding 6
+skinparam ArrowColor #333333
+
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontName Helvetica
+  DiamondBackgroundColor #FFC83C
+  DiamondBorderColor #333333
+  DiamondFontColor #1A1A1A
+}
+
+skinparam NoteBackgroundColor #FFF2B2
+skinparam NoteBorderColor #D9C24B
+
+skinparam partition {
+  BackgroundColor #E8E8E8
+  BorderColor #999999
+  FontColor #1A1A1A
+}
+
+start
+:Refund requested;
+if (Refund reason?) then (Policy)
+partition "Policy refund" {
+#C8E6C9:checkPolicy()
+→ match refund rule;
+if (Rule match?) then (Yes)
+#C5DEF0:REFUND QUEUED
+event recorded;
+else (No)
+#F2A0A0:rule not matched
+request rejected;
+stop
+endif
+}
+else (Exception)
+partition "Exception refund" {
+#C8E6C9:escalateReview()
+→ flag for agent;
+note right
+  agent decides on
+  edge cases
+end note
+#C5DEF0:REFUND APPROVED
+event recorded;
+}
+endif
+#7FD1C1:payout scheduled
+in customer statement;
+stop
+
+legend top left
+|Color|Meaning|
+|<back:#C8E6C9>Green</back> |Function|
+|<back:#C5DEF0>Blue</back> |Recorded event|
+|<back:#FFC83C>Amber</back> |Decision|
+|<back:#F2A0A0>Red</back> |Rejected|
+|<back:#7FD1C1>Teal</back> |Downstream result|
+endlegend
+@enduml

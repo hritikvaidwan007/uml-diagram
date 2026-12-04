@@ -1,0 +1,95 @@
+@startuml
+' Dummy example — generic e-commerce order/payment flow, flow family.
+' No company code: the whole point of this file is that it is shareable.
+' Syntax pinned to PlantUML 1.2025.1 (see references/palette.md "Version pin").
+' Two sections (partition chips): Standard order, Express order.
+title Order Payment — Standard and Express
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontStyle normal
+skinparam Shadowing false
+skinparam roundCorner 0
+skinparam padding 6
+skinparam ArrowColor #333333
+
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontName Helvetica
+  DiamondBackgroundColor #FFC83C
+  DiamondBorderColor #333333
+  DiamondFontColor #1A1A1A
+}
+
+skinparam NoteBackgroundColor #FFF2B2
+skinparam NoteBorderColor #D9C24B
+
+skinparam partition {
+  BackgroundColor #E8E8E8
+  BorderColor #999999
+  FontColor #1A1A1A
+}
+
+' --- Palette (see references/palette.md) ---
+' GREEN #C8E6C9 fn · BLUE #C5DEF0 event · AMBER #FFC83C decision
+' RED #F2A0A0 fail · TEAL #7FD1C1 result · GRAY #E8E8E8 routing
+
+start
+:Customer places order;
+if (Order type?) then (Standard)
+partition "Standard order" {
+#C8E6C9:reserveInventory()\n→ allocate stock for 48h;
+if (Stock available?) then (Yes)
+:order confirmed;
+else (No)
+:bump backorder flag;
+endif
+}
+else (Express)
+partition "Express order" {
+#C8E6C9:fastTrackReserve()\n→ hold stock for 4h;
+if (Same-day slot open?) then (Yes)
+:slot reserved;
+else (No)
+:offer next-day slot;
+endif
+}
+endif
+
+if (Payment method?) then (Card)
+#C8E6C9:chargeCard()\n→ create payment intent;
+if (Card accepted?) then (Yes)
+#C5DEF0:PAYMENT CAPTURED\nevent registered;
+else (No)
+#F2A0A0:charge declined\npayment intent cancelled;
+stop
+endif
+elseif (Gift card) then (Gift card)
+#C8E6C9:redeemGiftCard()\n→ apply balance;
+if (Balance enough?) then (Yes)
+#C5DEF0:PAYMENT CAPTURED\nevent registered;
+else (No)
+:FALL BACK TO CARD\nre-prompt customer;
+stop
+endif
+endif
+
+#7FD1C1:order confirmed\npayment receipt emitted;
+#7FD1C1:Visible in\n· Order history\n· Payment receipt;
+note right
+  A confirmed order can only be
+  cancelled, never edited.
+end note
+stop
+
+' --- Legend: cheerful word chips via <back:#HEX> ---
+legend top left
+|Color|Meaning|
+|<back:#C8E6C9>Green</back> |Reservation / payment function|
+|<back:#C5DEF0>Blue</back> |Payment event registered|
+|<back:#FFC83C>Amber</back> |Decision|
+|<back:#F2A0A0>Red</back> |Rejection / cancellation|
+|<back:#7FD1C1>Teal</back> |Confirmed order and receipt|
+|<back:#E8E8E8>Gray</back> |Backorder / fallback routing|
+endlegend
+@enduml

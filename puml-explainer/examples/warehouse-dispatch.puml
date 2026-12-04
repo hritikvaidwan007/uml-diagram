@@ -1,0 +1,79 @@
+@startuml
+' Dummy example — generic warehouse dispatch, sequence family.
+' No company code: the whole point of this file is that it is shareable.
+' Note: `stop` is top-level only in sequence — the rejected arrows already
+' show termination, so no in-block stop is used.
+title Warehouse Dispatch — Confirmed Order to Shipment
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam defaultFontStyle normal
+skinparam Shadowing false
+skinparam roundCorner 0
+skinparam padding 6
+
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  ArrowColor #333333
+  LifeLineBorderColor #333333
+  NoteBackgroundColor #FFF2B2
+  NoteBorderColor #D9C24B
+}
+
+actor "Order Service" as O
+participant "Dispatch" as D
+participant "Picking" as P
+participant "Shipping" as S
+participant "Courier" as C
+
+O -> D : confirmed order
+activate D
+
+D -> D : build manifest
+alt full stock
+  D --> O : manifest ready
+  note right of D #C8E6C9
+    every line item
+    picked from stock
+  end note
+else partial stock
+  D -> D : split order lines
+  D --> O : split notice
+  note right of D #F2A0A0
+    partial shipment,
+    remainder re-queued
+  end note
+end
+
+D -> P : pick list
+activate P
+P -> S : packed boxes
+activate S
+S -> C : shipping label
+activate C
+alt label accepted
+  C --> O : shipment confirmed
+  note right of C #7FD1C1
+    tracking id returned
+    to the customer
+  end note
+else label rejected
+  C --> D : reschedule request
+  note right of C #F2A0A0
+    box held, no cost,
+    next courier window
+  end note
+end
+deactivate C
+deactivate S
+deactivate P
+deactivate D
+
+legend top left
+|Color|Meaning|
+|<back:#C8E6C9>Green</back> |Full-stock manifest|
+|<back:#F2A0A0>Red</back> |Split / rejected handling|
+|<back:#7FD1C1>Teal</back> |Shipment confirmation|
+endlegend
+@enduml

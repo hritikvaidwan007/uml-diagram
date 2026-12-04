@@ -1,0 +1,152 @@
+{
+  "title": "Order Payment — Standard and Express",
+  "dim": {
+    "Green": "#C8E6C9",
+    "Blue": "#C5DEF0",
+    "Amber": "#FFC83C",
+    "Red": "#F2A0A0",
+    "Teal": "#7FD1C1",
+    "Gray": "#E8E8E8"
+  },
+  "cards": [
+    {
+      "key": "Order type?",
+      "role": "Decision",
+      "what": "Routes the order into the standard (48h) or express (4h) reservation path.",
+      "why": "Express orders hold stock much shorter and promise same-day delivery.",
+      "nav": [
+        { "text": "Standard path", "target": "reserveInventory() · → allocate stock for 48h" },
+        { "text": "Express path", "target": "fastTrackReserve() · → hold stock for 4h" }
+      ],
+      "src": "dummy:OrderRouter.java:22"
+    },
+    {
+      "key": "reserveInventory() · → allocate stock for 48h",
+      "role": "Function",
+      "what": "Allocates stock for the order with a 48-hour hold.",
+      "why": "The hold covers picking, packing, and shipping without losing the sale.",
+      "bullets": [
+        "Holds are released automatically after 48h",
+        "One allocation line per order line"
+      ],
+      "nav": [
+        { "text": "Gated by: stock check", "target": "Stock available?" }
+      ],
+      "src": "dummy:InventoryService.java:57"
+    },
+    {
+      "key": "Stock available?",
+      "role": "Decision",
+      "what": "Checks whether the requested quantity is on hand.",
+      "why": "Short stock triggers backorder instead of failing the order.",
+      "nav": [
+        { "text": "No: backorder", "target": "bump backorder flag" }
+      ],
+      "src": "dummy:InventoryService.java:71"
+    },
+    {
+      "key": "fastTrackReserve() · → hold stock for 4h",
+      "role": "Function",
+      "what": "Express path: a 4-hour stock hold, enough for same-day dispatch.",
+      "why": "Shorter holds free up stock faster, keeping the express pool fresh.",
+      "nav": [
+        { "text": "Gated by: slot check", "target": "Same-day slot open?" }
+      ],
+      "src": "dummy:ExpressService.java:34"
+    },
+    {
+      "key": "Payment method?",
+      "role": "Decision",
+      "what": "Picks the charging path: card or gift card.",
+      "why": "Gift-card redemption must fully cover the order before confirmation.",
+      "nav": [
+        { "text": "Card path", "target": "chargeCard() · → create payment intent" },
+        { "text": "Gift-card path", "target": "redeemGiftCard() · → apply balance" }
+      ],
+      "src": "dummy:PaymentRouter.java:40"
+    },
+    {
+      "key": "chargeCard() · → create payment intent",
+      "role": "Function",
+      "what": "Creates the payment intent and attempts the card charge.",
+      "why": "The intent is the unit of rollback — a declined charge cancels it cleanly.",
+      "nav": [
+        { "text": "Accepted: event", "target": "PAYMENT CAPTURED · event registered" },
+        { "text": "Declined: rejection", "target": "charge declined · payment intent cancelled" }
+      ],
+      "src": "dummy:CardCharger.java:63"
+    },
+    {
+      "key": "PAYMENT CAPTURED · event registered",
+      "role": "Event",
+      "what": "A capture event is registered for every successful payment, card or gift card.",
+      "why": "The event drives confirmation, receipts, and downstream invoicing.",
+      "nav": [
+        { "text": "Lands in: receipt", "target": "order confirmed · payment receipt emitted" }
+      ],
+      "src": "dummy:PaymentEvents.java:18"
+    },
+    {
+      "key": "charge declined · payment intent cancelled",
+      "role": "Rollback",
+      "what": "On a decline the payment intent is cancelled; the order is not confirmed.",
+      "why": "No capture event is registered for a declined charge — nothing to invoice.",
+      "gotchas": ["The customer can retry with a different card; the stock hold survives the retry."],
+      "nav": [
+        { "text": "Back to: charging", "target": "chargeCard() · → create payment intent" }
+      ],
+      "src": "dummy:CardCharger.java:88"
+    },
+    {
+      "key": "redeemGiftCard() · → apply balance",
+      "role": "Function",
+      "what": "Applies the gift-card balance to the order total.",
+      "why": "Partial balances fall back to card so the order can still complete.",
+      "nav": [
+        { "text": "Gated by: balance check", "target": "Balance enough?" }
+      ],
+      "src": "dummy:GiftCardService.java:29"
+    },
+    {
+      "key": "FALL BACK TO CARD · re-prompt customer",
+      "role": "Other",
+      "what": "When the gift-card balance is short, the remaining amount falls back to card.",
+      "why": "The customer keeps the option to complete the order instead of losing the hold.",
+      "nav": [
+        { "text": "Caused by: balance check", "target": "Balance enough?" }
+      ],
+      "src": "dummy:GiftCardService.java:51"
+    },
+    {
+      "key": "order confirmed · payment receipt emitted",
+      "role": "Result",
+      "what": "With payment captured, the order is confirmed and the receipt is emitted.",
+      "why": "Confirmation and receipt are one step — the customer sees both together.",
+      "nav": [
+        { "text": "Visible in: history", "target": "Visible in" }
+      ],
+      "src": "dummy:OrderService.java:140"
+    },
+    {
+      "key": "Visible in",
+      "role": "Result",
+      "what": "The confirmed order and receipt appear in the customer views.",
+      "bullets": [
+        "Order history",
+        "Payment receipt"
+      ],
+      "nav": [
+        { "text": "Fed by: confirmation", "target": "order confirmed · payment receipt emitted" }
+      ],
+      "src": "dummy:OrderViews.java:20"
+    },
+    {
+      "key": "A confirmed order can only be · cancelled, never edited.",
+      "role": "Other",
+      "what": "Sticky-note caveat on the confirmation step.",
+      "why": "Editing after confirmation would orphan the payment event, so it is blocked entirely.",
+      "gotchas": ["Returns go through the cancel-and-reorder flow, not an edit."],
+      "src": "dummy:OrderService.java:155"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- puml-explainer interactive HTML template.
+     Placeholders (injected by scripts/build_html.sh):
+       __TITLE__   diagram title
+       __SVG__     the pinned-jar <svg …>…</svg> element (xml decl stripped)
+       __PAYLOAD__ JSON: {"title","dim":{word:hex},"cards":[{key,role,what,why,bullets,gotchas,nav,src}]}
+     Binding is by label text: a card's `key` is the element's label (multi-line
+     labels joined with " · "), matched at runtime against the inline SVG's <text>
+     nodes, then the innermost shape containing that label becomes the click target.
+     No network. Works from file://.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Helvetica, Arial, sans-serif; background:#f4f4f2; color:#1a1a1a; font-weight:normal; }
+  header { position:sticky; top:0; z-index:30; background:#fff; border-bottom:1px solid #ddd;
+           padding:10px 16px; display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:15px; margin:0; font-weight:normal; }
+  header .hint { font-size:11.5px; color:#777; }
+  header .zoom { margin-left:auto; display:flex; gap:6px; }
+  header .zoom button { font-size:13px; width:30px; height:28px; border:1px solid #bbb; background:#fff;
+                       border-radius:5px; cursor:pointer; color:#1a1a1a; }
+  header .zoom button:hover { background:#f0f0ee; }
+  #wrap { overflow:auto; height:calc(100vh - 50px); cursor:grab; position:relative; }
+  #wrap.panning { cursor:grabbing; }
+  #wrap > svg { transform-origin:0 0; display:block; margin:14px auto; }
+
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none;
+             align-items:center; justify-content:center; z-index:40; }
+  .overlay.open { display:flex; }
+  .card { background:#fff; border:1px solid #bbb; box-shadow:0 10px 40px rgba(0,0,0,.28);
+          width:min(380px,90vw); max-height:80vh; overflow:auto; }
+  .card .head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px;
+                padding:10px 14px; border-bottom:1px solid #eee; }
+  .card .title { font-size:13px; line-height:1.4; word-break:break-word; }
+  .chip { font-size:10px; border-radius:3px; padding:2px 7px; color:#fff; white-space:nowrap; }
+  .chip.Function { background:#4C9F50; } .chip.Event { background:#5B84B1; }
+  .chip.Decision { background:#FFC83C; color:#1a1a1a; } .chip.Rollback { background:#C0392B; }
+  .chip.Result { background:#2E9E8F; } .chip.Other { background:#999999; }
+  .card .body { padding:10px 14px; font-size:12.5px; line-height:1.5; }
+  .card .whatwhy b { display:block; font-size:10px; letter-spacing:.05em; color:#888;
+                     font-weight:normal; text-transform:uppercase; margin-top:6px; }
+  .card ul { margin:6px 0 6px 16px; padding:0; }
+  .card .gotchas { margin-top:8px; border:1px solid #D9C24B; background:#FFF2B2; }
+  .card .gotchas summary { cursor:pointer; padding:6px 10px; font-size:12px; }
+  .card .gotchas .gbody { padding:0 10px 8px; font-size:12px; }
+  .card .nav { margin-top:10px; padding-top:8px; border-top:1px dashed #ccc; font-size:12px; }
+  .card .nav a { color:#2E6FBF; text-decoration:underline; cursor:pointer; }
+  .card .src { margin-top:8px; font-size:11px; color:#666; font-family:ui-monospace,Menlo,monospace; }
+  .closex { border:none; background:none; font-size:16px; cursor:pointer; color:#999; }
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1>
+  <span class="hint">click a colored box · hover a legend word · wheel zoom · drag pan</span>
+  <span class="zoom">
+    <button id="zout" title="zoom out">−</button>
+    <button id="zin" title="zoom in">+</button>
+    <button id="zreset" title="reset view">⌂</button>
+  </span>
+</header>
+<div id="wrap">__SVG__</div>
+<div class="overlay" id="ov"><div class="card" id="card"></div></div>
+
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+const P = JSON.parse(document.getElementById('payload').textContent);
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('wrap').querySelector('svg');
+const wrap = document.getElementById('wrap');
+const ov = document.getElementById('ov'), card = document.getElementById('card');
+
+/* ── build the index of clickable shapes + text labels, from the inline SVG ── */
+function unescape(s){ const t=document.createElement('i'); t.innerHTML=s; return t.textContent; }
+
+// candidate target shapes: every filled box rect + every decision polygon.
+const shapes = [...svg.querySelectorAll('rect'), ...svg.querySelectorAll('polygon')].filter(el => {
+  const fill = (el.getAttribute('fill')||'').toLowerCase();
+  if (!fill || fill === 'none' || fill === '#000000') return false;
+  const bb = el.getBBox();
+  return bb.width > 4 && bb.height > 4;
+}).map(el => {
+  const bb = el.getBBox();
+  return { el, x:bb.x, y:bb.y, w:bb.width, h:bb.height, area:bb.width*bb.height,
+           fill:(el.getAttribute('fill')||'').toLowerCase() };
+});
+
+// text labels, with their position.
+const texts = [...svg.querySelectorAll('text')].map(el => ({
+  el, x:parseFloat(el.getAttribute('x')||0), y:parseFloat(el.getAttribute('y')||0),
+  t:unescape(el.textContent).replace(/\s+/g,' ').trim()
+})).filter(t => t.t);
+
+// a card key is the full label: multi-line labels joined with " · ".
+// Binding: every line must appear as consecutive <text> nodes at the same x.
+// All matching shapes are hotzones for the card (duplicate-identical labels
+// — e.g. two ROLLBACK boxes — all become clickable to the same card).
+function shapesForKey(lines){
+  const out = [];
+  const cands = texts.filter(t => t.t === lines[0]);
+  for (const c of cands){
+    let good = true, px = c.x, py = c.y;
+    for (let i = 1; i < lines.length; i++){
+      const found = texts.find(t => t.t === lines[i] && Math.abs(t.x - px) < 1 && t.y > py);
+      if (!found){ good = false; break; }
+      px = found.x; py = found.y;
+    }
+    if (!good) continue;
+    const px0 = c.x + 2, py0 = c.y - 3;              // top-left-ish of the label
+    let best = null;
+    for (const sh of shapes){
+      if (px0 >= sh.x && px0 <= sh.x + sh.w && py0 >= sh.y - 2 && py0 <= sh.y + sh.h){
+        if (!best || sh.area < best.area) best = sh;
+      }
+    }
+    if (best && !out.includes(best)) out.push(best);
+  }
+  return out;
+}
+
+const hotG = document.createElementNS(NS, 'g');
+hotG.id = 'pume-hot';
+svg.appendChild(hotG);
+
+let ring = [], suppressClick = false;
+// legend zone (skip these when dimming): union of the dim-word chip bboxes
+let lzone = null;
+if (P.dim){
+  const boxes = Object.keys(P.dim)
+    .map(w => texts.find(t => t.t === w))
+    .filter(Boolean).map(t => t.el.getBBox());
+  if (boxes.length) lzone = {
+    x: Math.min(...boxes.map(b => b.x)) - 6, y: Math.min(...boxes.map(b => b.y)) - 6,
+    x2: Math.max(...boxes.map(b => b.x + b.width)) + 6,
+    y2: Math.max(...boxes.map(b => b.y + b.height)) + 6
+  };
+}
+function inZone(bb){ return lzone && bb.x >= lzone.x - 2 && bb.y >= lzone.y - 2 && bb.x + bb.width <= lzone.x2 && bb.y + bb.height <= lzone.y2; }
+P.cards.forEach(c => {
+  const lines = c.key.split(' · ');
+  const matched = shapesForKey(lines);
+  const boxes = matched.length ? matched : (() => {
+    const t = texts.find(t2 => t2.t === lines[0]);
+    return t ? [t.el.getBBox()] : [];            // no containing shape → label bbox (sequence msgs)
+  })();
+  if (!boxes.length) return;                      // unmatched key → not clickable
+  c._hots = boxes.map(b => {
+    // shape entries carry (x,y,w,h); text bboxes carry (x,y,width,height)
+    const isShape = b.w !== undefined;
+    const bx = isShape ? b.x : b.x - 4, by = isShape ? b.y : b.y - 4;
+    const bw = isShape ? b.w : b.width + 8, bh = isShape ? b.h : b.height + 8;
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', bx); r.setAttribute('y', by);
+    r.setAttribute('width', bw); r.setAttribute('height', bh);
+    r.setAttribute('fill', 'transparent'); r.style.cursor = 'pointer';
+    r.addEventListener('click', () => { if (suppressClick) return; openCard(c); });
+    hotG.appendChild(r);
+    return r;
+  });
+  c._hot = c._hots[0];
+});
+
+// legend word-chip hover hotzones: find the text with the word, hotzone = its bbox.
+(P.dim ? Object.entries(P.dim) : []).forEach(([word, hex]) => {
+  const hit = texts.find(t => t.t === word);
+  if (!hit) return;
+  const bb = hit.el.getBBox();
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('x', bb.x - 3); r.setAttribute('y', bb.y - 3);
+  r.setAttribute('width', bb.width + 6); r.setAttribute('height', bb.height + 6);
+  r.setAttribute('fill', 'transparent'); r.style.cursor = 'help';
+  r.addEventListener('mouseenter', () => dim(hex));
+  r.addEventListener('mouseleave', clearDim);
+  hotG.appendChild(r);
+});
+
+/* ── card modal ── */
+function esc(s){ const d=document.createElement('i'); d.textContent=s; return d.innerHTML; }
+function cardHTML(c){
+  const nav = (c.nav||[]).map(n => '<a data-t="'+esc(n.target)+'">→ '+esc(n.text)+'</a>').join(' &nbsp; ');
+  return '<div class="head"><span class="title">'+esc(c.key)+'</span>'
+    + '<span class="chip '+esc(c.role)+'">'+esc(c.role)+'</span>'
+    + '<button class="closex" id="cx">×</button></div>'
+    + '<div class="body">'
+    + '<div class="whatwhy">'
+    + (c.what?'<b>What</b>'+esc(c.what):'')
+    + (c.why?'<b>Why</b>'+esc(c.why):'')
+    + '</div>'
+    + ((c.bullets||[]).length?'<ul>'+c.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':'')
+    + ((c.gotchas||[]).length?'<details class="gotchas"><summary>⚠ Gotcha'+(c.gotchas.length>1?'s':'')+'</summary><div class="gbody">'+c.gotchas.map(g=>'• '+esc(g)).join('<br>')+'</div></details>':'')
+    + (nav?'<div class="nav">'+nav+'</div>':'')
+    + (c.src?'<div class="src">📄 '+esc(c.src)+'</div>':'')
+    + '</div>';
+}
+function openCard(c){
+  card.innerHTML = cardHTML(c);
+  ov.classList.add('open');
+  document.getElementById('cx').onclick = closeCard;
+  card.querySelectorAll('a[data-t]').forEach(a => a.onclick = () => {
+    const t = P.cards.find(x => x.key === a.dataset.t);
+    if (t){ openCard(t); pulse(t); }
+  });
+  ring.forEach(r => { r.removeAttribute('stroke'); r.removeAttribute('stroke-width'); });
+  ring = c._hots || [];
+  ring.forEach(r => { r.setAttribute('stroke','#2E9E8F'); r.setAttribute('stroke-width','3'); });
+}
+function pulse(c){
+  (c._hots || []).forEach(h => {
+    const p = document.createElementNS(NS, 'rect');
+    p.setAttribute('x', h.getAttribute('x'));
+    p.setAttribute('y', h.getAttribute('y'));
+    p.setAttribute('width', h.getAttribute('width'));
+    p.setAttribute('height', h.getAttribute('height'));
+    p.setAttribute('fill','none'); p.setAttribute('stroke','#FFC83C'); p.setAttribute('stroke-width','4');
+    hotG.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  });
+}
+function closeCard(){
+  ov.classList.remove('open');
+  ring.forEach(r => { r.removeAttribute('stroke'); r.removeAttribute('stroke-width'); });
+  ring = [];
+}
+ov.addEventListener('click', e => { if (e.target === ov) closeCard(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCard(); });
+
+/* ── legend hover dim: fade everything except this color's shapes ── */
+// PlantUML wraps all diagram content in the first <g> child of <svg>; our hotG
+// is appended as a sibling. Dim targets the content group's shapes, not svg.children.
+const contentG = [...svg.children].find(el => el.tagName === 'g' && el !== hotG);
+function dim(hex){
+  const H = hex.toLowerCase();
+  for (const el of contentG.children){
+    const t = el.tagName;
+    if (t === 'defs' || t === 'title') continue;
+    let bb; try { bb = el.getBBox(); } catch(e){ continue; }
+    if (inZone(bb)) continue;                              // legend table zone — stay put
+    if (['rect','polygon','path','circle','ellipse'].includes(t)){
+      const fill = (el.getAttribute('fill')||'#FFFFFF').toLowerCase();
+      el.style.opacity = (fill === H) ? 1 : 0.15;
+    } else if (t === 'text'){ el.style.opacity = 0.15; }
+  }
+}
+function clearDim(){
+  for (const el of contentG.children)
+    if (el.tagName!=='defs' && el.tagName!=='title') el.style.opacity='';
+}
+
+/* ── zoom & pan ── */
+// Transform: translate(tx,ty) scale(s), transform-origin 0 0, so screen
+// position of content point c (svg layout coords) is  P = L + tx + s·c,
+// where L = the svg's untransformed top-left on screen (invariant while
+// zooming/panning, excluding scroll).  The live bbox gives L: B.left =
+// L + tx, i.e. L = B.left − tx.  Two traps that broke this before:
+//   1. transform-origin: #diagram never matched the (id-less) inline svg,
+//      so origin fell back to 50% 50% and each tick scaled around the
+//      center while the math assumed 0 0 → the diagram flies off-screen.
+//   2. offsetLeft/offsetWidth are undefined on SVG elements (NaN) — use the
+//      live bbox instead.  q below is P − L, same frame as tx.
+let s = 1, tx = 0, ty = 0;
+function apply(){ svg.style.transform = 'translate('+tx+'px,'+ty+'px) scale('+s+')'; }
+function zoomAt(qx, qy, f){ tx = qx - f*(qx - tx); ty = qy - f*(qy - ty); s *= f; apply(); }
+function wheelAnchor(clientX, clientY){
+  const B = svg.getBoundingClientRect();
+  return [ clientX - B.left + tx, clientY - B.top + ty ];   // = P − L
+}
+wrap.addEventListener('wheel', e => {
+  e.preventDefault();
+  const [qx, qy] = wheelAnchor(e.clientX, e.clientY);
+  zoomAt(qx, qy, e.deltaY < 0 ? 1.12 : 1/1.12);
+}, { passive:false });
+let panning=false, px0=0, py0=0, moved=0;
+wrap.addEventListener('pointerdown', e => { panning=true; px0=e.clientX; py0=e.clientY; moved=0; wrap.classList.add('panning'); });
+wrap.addEventListener('pointermove', e => {
+  if (!panning) return;
+  const dx=e.clientX-px0, dy=e.clientY-py0;
+  moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  tx+=dx; ty+=dy; px0=e.clientX; py0=e.clientY; apply();
+});
+wrap.addEventListener('pointerup', () => {
+  panning=false; wrap.classList.remove('panning');
+  suppressClick = moved > 4;
+  setTimeout(() => { suppressClick = false; }, 0);
+});
+wrap.addEventListener('click', e => { if (suppressClick){ e.stopPropagation(); e.preventDefault(); } }, true);
+// Buttons zoom around the layout center: q = P(center) − L = tx + B.width/2.
+function centerQ(){ const B=svg.getBoundingClientRect(); return [tx + B.width/2, ty + B.height/2]; }
+document.getElementById('zin').onclick  = () => { const [qx,qy]=centerQ(); zoomAt(qx, qy, 1.25); };
+document.getElementById('zout').onclick = () => { const [qx,qy]=centerQ(); zoomAt(qx, qy, 0.8); };
+document.getElementById('zreset').onclick = () => { s=1; tx=0; ty=0; apply(); };
+</script>
+</body>
+</html>

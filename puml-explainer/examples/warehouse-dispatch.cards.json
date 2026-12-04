@@ -1,0 +1,105 @@
+{
+  "title": "Warehouse Dispatch — Confirmed Order to Shipment",
+  "dim": {
+    "Green": "#C8E6C9",
+    "Red": "#F2A0A0",
+    "Teal": "#7FD1C1"
+  },
+  "cards": [
+    {
+      "key": "confirmed order",
+      "role": "Other",
+      "what": "The Order Service hands a confirmed order to Dispatch to build a shipment from.",
+      "why": "Dispatch only ever works on confirmed orders — nothing unconfirmed reaches the floor.",
+      "nav": [
+        { "text": "First step: manifest", "target": "build manifest" }
+      ],
+      "src": "dummy:OrderService.java:200"
+    },
+    {
+      "key": "build manifest",
+      "role": "Function",
+      "what": "Assembles the picking manifest: which lines, which bins, which lanes.",
+      "why": "One manifest per order keeps picking deterministic and auditable.",
+      "nav": [
+        { "text": "All stock: ready", "target": "manifest ready" },
+        { "text": "Short stock: split", "target": "split order lines" }
+      ],
+      "src": "dummy:DispatchService.java:41"
+    },
+    {
+      "key": "manifest ready",
+      "role": "Event",
+      "what": "Full stock: the manifest is complete and picked from stock as-is.",
+      "why": "The happy path — one shipment, no remainder.",
+      "nav": [
+        { "text": "Then: pick list", "target": "pick list" }
+      ],
+      "src": "dummy:DispatchService.java:58"
+    },
+    {
+      "key": "split order lines",
+      "role": "Function",
+      "what": "Partial stock: the order is split into a shippable part and a remainder.",
+      "why": "Shipping what is in stock beats blocking the whole order on one missing line.",
+      "gotchas": ["The remainder is re-queued and ships separately — the customer sees two parcels."],
+      "nav": [
+        { "text": "Notice: split", "target": "split notice" }
+      ],
+      "src": "dummy:DispatchService.java:74"
+    },
+    {
+      "key": "split notice",
+      "role": "Rollback",
+      "what": "The Order Service is told the order will ship in parts.",
+      "why": "The customer gets one explicit notice instead of two silent parcels.",
+      "src": "dummy:DispatchService.java:82"
+    },
+    {
+      "key": "pick list",
+      "role": "Other",
+      "what": "Picking executes the manifest: each line is located, scanned, and bagged.",
+      "why": "Scanning at the bin catches mis-picks before they reach packing.",
+      "nav": [
+        { "text": "Then: packed boxes", "target": "packed boxes" }
+      ],
+      "src": "dummy:PickingService.java:30"
+    },
+    {
+      "key": "packed boxes",
+      "role": "Event",
+      "what": "Shipping receives the packed boxes and labels them for the courier.",
+      "why": "The label is the unit of handover to the courier.",
+      "nav": [
+        { "text": "Then: label", "target": "shipping label" }
+      ],
+      "src": "dummy:ShippingService.java:55"
+    },
+    {
+      "key": "shipping label",
+      "role": "Other",
+      "what": "The courier accepts or rejects the shipping label.",
+      "why": "Rejection is normal (capacity, cutoffs) and costs nothing — the box just waits.",
+      "nav": [
+        { "text": "Accepted: confirmed", "target": "shipment confirmed" },
+        { "text": "Rejected: reschedule", "target": "reschedule request" }
+      ],
+      "src": "dummy:ShippingService.java:78"
+    },
+    {
+      "key": "shipment confirmed",
+      "role": "Result",
+      "what": "Label accepted: the customer is told, with the tracking id.",
+      "why": "The tracking id is the only thing the customer needs from here on.",
+      "src": "dummy:CourierAdapter.java:24"
+    },
+    {
+      "key": "reschedule request",
+      "role": "Rollback",
+      "what": "Label rejected: the box is held and re-offered in the next courier window.",
+      "why": "No cost is incurred for a hold — the shipment simply retries.",
+      "gotchas": ["Three consecutive rejects escalate to a different courier lane."],
+      "src": "dummy:CourierAdapter.java:47"
+    }
+  ]
+}

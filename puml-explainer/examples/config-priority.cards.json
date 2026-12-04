@@ -1,0 +1,170 @@
+{
+  "title": "Config and Credentials — Resolution by Priority",
+  "dim": {
+    "Green": "#C8E6C9",
+    "Blue": "#C5DEF0",
+    "Red": "#F2A0A0",
+    "Teal": "#7FD1C1",
+    "Gray": "#E8E8E8"
+  },
+  "cards": [
+    {
+      "key": "App boots · look up each key",
+      "role": "Other",
+      "what": "At startup the app resolves every configured key, source by source.",
+      "why": "A single deterministic order keeps config predictable across environments.",
+      "nav": [
+        { "text": "Highest priority: CLI", "target": "CLI flag set?" }
+      ],
+      "src": "dummy:ConfigLoader.java:20"
+    },
+    {
+      "key": "CLI flag set?",
+      "role": "Decision",
+      "what": "A command-line flag always wins and skips every other source.",
+      "why": "Explicit operator input beats anything stored elsewhere.",
+      "nav": [
+        { "text": "Yes: flag value", "target": "cli flag value · → wins, skip all sources" },
+        { "text": "No: config server", "target": "Config server has key?" }
+      ],
+      "src": "dummy:ConfigLoader.java:28"
+    },
+    {
+      "key": "cli flag value · → wins, skip all sources",
+      "role": "Function",
+      "what": "The flag's value is used as-is; nothing else is consulted.",
+      "why": "Short-circuiting keeps startup fast when the operator set the key.",
+      "nav": [
+        { "text": "Ends at: inject", "target": "VALUE INJECTED · into app at startup" }
+      ],
+      "src": "dummy:ConfigLoader.java:31"
+    },
+    {
+      "key": "VALUE RESOLVED · priority 1 · cli flag",
+      "role": "Result",
+      "what": "The flag resolves the key at the highest priority level.",
+      "why": "The tag records which source won, for later auditing.",
+      "src": "dummy:ConfigLoader.java:33"
+    },
+    {
+      "key": "Config server has key?",
+      "role": "Decision",
+      "what": "The remote config server is the next source in the chain.",
+      "why": "Central config lets ops change values without redeploying.",
+      "nav": [
+        { "text": "Yes: fetch it", "target": "fetch from config server · → poll, cached 60s" },
+        { "text": "No: secret manager", "target": "server miss · → next source" }
+      ],
+      "src": "dummy:ConfigClient.java:55"
+    },
+    {
+      "key": "fetch from config server · → poll, cached 60s",
+      "role": "Function",
+      "what": "The key is fetched and cached for 60 seconds before re-polling.",
+      "why": "Caching keeps the server cheap without stale values piling up.",
+      "nav": [
+        { "text": "Ends at: resolved", "target": "VALUE RESOLVED · priority 2 · config server" }
+      ],
+      "src": "dummy:ConfigClient.java:61"
+    },
+    {
+      "key": "VALUE RESOLVED · priority 2 · config server",
+      "role": "Result",
+      "what": "The server value wins at the second-highest priority.",
+      "why": "Same tagged result as the flag path — one downstream shape.",
+      "src": "dummy:ConfigClient.java:64"
+    },
+    {
+      "key": "server miss · → next source",
+      "role": "Rollback",
+      "what": "No value on the server: fall through to the secret manager.",
+      "why": "A miss is normal, not an error — the chain just keeps going.",
+      "nav": [
+        { "text": "Then: secret check", "target": "Secret manager has key?" }
+      ],
+      "src": "dummy:ConfigClient.java:70"
+    },
+    {
+      "key": "Secret manager has key?",
+      "role": "Decision",
+      "what": "The secret manager holds credentials the config server doesn't.",
+      "why": "Secrets need their own store, rotation, and access control.",
+      "nav": [
+        { "text": "Yes: read secret", "target": "read secret · → decrypt, memory only" },
+        { "text": "No: .env", "target": ".env defines key?" }
+      ],
+      "src": "dummy:SecretClient.java:38"
+    },
+    {
+      "key": "read secret · → decrypt, memory only",
+      "role": "Function",
+      "what": "The secret is decrypted and kept in process memory only.",
+      "why": "Never landing on disk limits secret exposure to the app's lifetime.",
+      "gotchas": ["A process dump is the only realistic leak path — keep the heap clean."],
+      "nav": [
+        { "text": "Then: cached", "target": "SECRET CACHED · 1 read · short TTL" }
+      ],
+      "src": "dummy:SecretClient.java:44"
+    },
+    {
+      "key": "SECRET CACHED · 1 read · short TTL",
+      "role": "Event",
+      "what": "A successful read is recorded once and expires on a short TTL.",
+      "why": "One read plus a short window keeps rotation effective without hammering the store.",
+      "src": "dummy:SecretClient.java:50"
+    },
+    {
+      "key": ".env defines key?",
+      "role": "Decision",
+      "what": "The local .env file is the next-to-lowest source.",
+      "why": "It covers developer machines without a real config server or vault.",
+      "nav": [
+        { "text": "Yes: parse it", "target": "parse .env · → first match wins" },
+        { "text": "No: built-in default", "target": "use built-in default · → documented in code" }
+      ],
+      "src": "dummy:EnvParser.java:22"
+    },
+    {
+      "key": "parse .env · → first match wins",
+      "role": "Function",
+      "what": "The .env entry is read; within the file the first definition wins.",
+      "why": "First-match keeps a messy file predictable.",
+      "nav": [
+        { "text": "Ends at: resolved", "target": "VALUE RESOLVED · priority 4 · .env file" }
+      ],
+      "src": "dummy:EnvParser.java:29"
+    },
+    {
+      "key": "VALUE RESOLVED · priority 4 · .env file",
+      "role": "Result",
+      "what": "The .env value wins at the fourth priority level.",
+      "why": "Same tagged result shape as the higher sources.",
+      "src": "dummy:EnvParser.java:32"
+    },
+    {
+      "key": "use built-in default · → documented in code",
+      "role": "Function",
+      "what": "No external source had the key: the code's default is used.",
+      "why": "A safe default keeps the app booting even in a bare environment.",
+      "nav": [
+        { "text": "Flagged as: no value", "target": "NO EXTERNAL VALUE · flagged in startup log" }
+      ],
+      "src": "dummy:Defaults.java:15"
+    },
+    {
+      "key": "NO EXTERNAL VALUE · flagged in startup log",
+      "role": "Rollback",
+      "what": "The resolved default is logged so a missing key is obvious at boot.",
+      "why": "Silent defaults hide misconfiguration; the log is the tripwire.",
+      "gotchas": ["The startup log names the key so ops can spot a missing env entry."],
+      "src": "dummy:StartupLog.java:40"
+    },
+    {
+      "key": "VALUE INJECTED · into app at startup",
+      "role": "Result",
+      "what": "Every key, whatever its source, is injected into the app once.",
+      "why": "One injection point means the rest of the app never sees the chain.",
+      "src": "dummy:ConfigLoader.java:88"
+    }
+  ]
+}
