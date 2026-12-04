@@ -1,0 +1,23 @@
+docs/milestones.md
+  s_ce7b9c446243ce::t_6d4fd9dc9c76db 19
+src/main/java/in/dtdl/dpb/mcp/tools/model/ModelTools.java
+  s_ce7b9c446243ce::t_279f1a5ed60e1a 76
+docs/adhd-docs/documentation.md
+  s_ce7b9c446243ce::t_c688c0309b8a01 657
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c83642b18b0d8253970ee2180d5ba86f6d73f304",
+  "prompts": {},
+  "sessions": {
+    "s_ce7b9c446243ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0d3db08-13b1-46b7-8de9-b730e04329e9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

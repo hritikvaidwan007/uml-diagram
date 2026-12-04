@@ -1,0 +1,33 @@
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyTools.java
+  s_a70800db45d5f1::t_3ede7ed84baac2 113
+src/test/java/in/dtdl/dpb/mcp/AuthoringProtocolTest.java
+  s_a70800db45d5f1::t_91afd092f3e27b 41,60,75,89,102
+src/test/java/in/dtdl/dpb/mcp/SourceJourneyProtocolTest.java
+  s_a70800db45d5f1::t_224438657f4919 72,85
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_a70800db45d5f1::t_e0e5ee59148a0f 77
+src/main/java/in/dtdl/dpb/mcp/tools/inputs/InputTools.java
+  s_a70800db45d5f1::t_ad22fc82d15120 11
+  s_a70800db45d5f1::t_fae643d2399290 157-160
+  s_a70800db45d5f1::t_2588ee4b20782b 138-144
+  s_a70800db45d5f1::t_34182559760e3f 80-83,90
+  s_a70800db45d5f1::t_e1bf61433810f5 24,35-39
+  s_a70800db45d5f1::t_cd54afaaf4ba33 203-210
+  s_a70800db45d5f1::t_f2ad2d7c98831d 185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ebce56ecb8abb9dc40841e5b88263e814b23282e",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

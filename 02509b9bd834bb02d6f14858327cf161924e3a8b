@@ -1,0 +1,24 @@
+docs/superpowers/plans/2026-11-26-adhd-receipt-envelope.md
+  s_ce7b9c446243ce::t_80b72167a3fd61 398,401-405,408-410,417-419,429,433,435,437,439-443,446-457,460
+  s_ce7b9c446243ce::t_fd80e5e4c9cce4 468-470,473-492,497-504,508-510
+  s_ce7b9c446243ce::t_2518c4935c75cc 523
+  s_ce7b9c446243ce::t_9a0cc50d502dd8 412-414,420-425
+  s_ce7b9c446243ce::t_3505b77dc0fbbe 351,353-363,366-375,378-385,388-390,393-394
+  s_ce7b9c446243ce::t_1925b92cd6067a 411
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "02509b9bd834bb02d6f14858327cf161924e3a8b",
+  "prompts": {},
+  "sessions": {
+    "s_ce7b9c446243ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0d3db08-13b1-46b7-8de9-b730e04329e9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

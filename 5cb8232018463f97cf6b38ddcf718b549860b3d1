@@ -1,0 +1,30 @@
+src/test/java/in/dtdl/dpb/mcp/AuthoringProtocolTest.java
+  s_a70800db45d5f1::t_3d8076add04d81 64,66
+src/test/java/in/dtdl/dpb/mcp/DpbToolDescriptionTest.java
+  s_a70800db45d5f1::t_1ca0623d8d27a2 1-55
+src/main/java/in/dtdl/dpb/mcp/tools/release/ReleaseTools.java
+  s_a70800db45d5f1::t_6b69fb2bb4db9c 185
+src/test/java/in/dtdl/dpb/mcp/ModeledJourneyProtocolTest.java
+  s_a70800db45d5f1::t_1059e6d34d82d7 87
+src/main/java/in/dtdl/dpb/mcp/tools/journey/JourneyTools.java
+  s_a70800db45d5f1::t_9fad039255966a 94-95
+src/main/java/in/dtdl/dpb/mcp/tools/quality/QualityTools.java
+  s_a70800db45d5f1::t_f2ccc26ca2b143 33
+  s_a70800db45d5f1::t_d35b064f3b9003 70-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5cb8232018463f97cf6b38ddcf718b549860b3d1",
+  "prompts": {},
+  "sessions": {
+    "s_a70800db45d5f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a3b3c0fd-3f1a-4580-9c6c-cb3a7214fc8b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}

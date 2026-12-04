@@ -1,0 +1,46 @@
+docs/adhd-docs/documentation.md
+  s_ce7b9c446243ce::t_61128ffcdef737 302
+  s_ce7b9c446243ce::t_4fdf612c1fb523 178,180-182
+  s_ce7b9c446243ce::t_d108ad8ecb062a 304
+  s_ce7b9c446243ce::t_e2d5a052ae2969 674
+  s_ce7b9c446243ce::t_277d23e6485c7c 305
+  s_ce7b9c446243ce::t_5666dfa90b8950 199
+  s_ce7b9c446243ce::t_1c1717e9caea1d 293
+  s_ce7b9c446243ce::t_328b83bba6e7b7 171
+  s_ce7b9c446243ce::t_69877b240337aa 243
+  s_ce7b9c446243ce::t_dae64e253d9aca 306-308,310-313,315-317
+  s_ce7b9c446243ce::t_efff0e176b57da 318
+  s_ce7b9c446243ce::t_f3d5328e7f61cf 595
+  s_ce7b9c446243ce::t_b87c5a7080e22c 694
+  s_ce7b9c446243ce::t_30074fd9f7effd 155
+  s_ce7b9c446243ce::t_958a4868de9236 50
+  s_ce7b9c446243ce::t_d41486204fb5ec 667,669
+  s_ce7b9c446243ce::t_2807a6a4046663 360,362-363,365,375
+  s_ce7b9c446243ce::t_a4204abd671ee2 588-590,596
+docs/adhd-docs/dpb-tool-surface-spec.md
+  s_ce7b9c446243ce::t_ec238cd65e80b4 166
+  s_ce7b9c446243ce::t_548e212a75f746 133-140
+  s_ce7b9c446243ce::t_18b59d2d6ea13d 164-165
+  s_ce7b9c446243ce::t_6ebdc7434dbb2a 200,203
+  s_ce7b9c446243ce::t_4c7967995d7fcd 300
+packaging/dpb-mcp/skills/dpb-mcp-journeys/SKILL.md
+  s_ce7b9c446243ce::t_9679841bfbce8b 15-22
+docs/CHANGELOG.md
+  s_ce7b9c446243ce::t_820a8cc61439da 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83c3bc9ac3666960ea364bf6d530ebdda56b0206",
+  "prompts": {},
+  "sessions": {
+    "s_ce7b9c446243ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0d3db08-13b1-46b7-8de9-b730e04329e9",
+        "model": "claude-opus-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
