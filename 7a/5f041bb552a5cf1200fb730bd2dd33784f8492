@@ -1,0 +1,33 @@
+puml-explainer/examples/deploy-pipeline.cards.json
+  s_db4548fa956618::t_1f4c768ccf7f52 1-93
+puml-explainer/examples/order-payment.html
+  s_db4548fa956618::t_1f4c768ccf7f52 264-268,270
+puml-explainer/assets/html-template.html
+  s_db4548fa956618::t_1f4c768ccf7f52 274-278,280
+puml-explainer/examples/warehouse-dispatch.html
+  s_db4548fa956618::t_1f4c768ccf7f52 264-268,270
+puml-explainer/examples/deploy-pipeline.puml
+  s_db4548fa956618::t_1f4c768ccf7f52 1-64
+puml-explainer/examples/refund-flow.html
+  s_db4548fa956618::t_1f4c768ccf7f52 264-268,270
+puml-explainer/examples/config-priority.html
+  s_db4548fa956618::t_1f4c768ccf7f52 264-268,270
+puml-explainer/examples/deploy-pipeline.html
+  s_db4548fa956618::t_1f4c768ccf7f52 1-293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7a5f041bb552a5cf1200fb730bd2dd33784f8492",
+  "prompts": {},
+  "sessions": {
+    "s_db4548fa956618": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "677e3f4d-9a66-444f-bd6f-9013f029bb59",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "hritik.vaidwan <hritik.vaidwan@telekom-digital.com>"
+    }
+  }
+}
